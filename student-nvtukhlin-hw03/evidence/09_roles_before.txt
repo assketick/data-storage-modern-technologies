@@ -1,0 +1,23 @@
+== patronictl list (roли по Patroni) ==
++ Cluster: quakes-cluster (7691426075891146786) ---------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Replica | streaming |  1 |   0/3000060 |   0 |  0/3000060 |   0 |
+| pg2    | pg2  | Leader  | running   |  1 |             |     |            |     |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+
+== SQL: pg_is_in_recovery() на pg1 и pg2 ==
+ is_replica 
+------------
+ t
+(1 row)
+
+ is_replica 
+------------
+ f
+(1 row)
+
+
+== Patroni REST API /leader, /replica на обоих узлах ==
+pg1 http=503
+pg2 http=200

@@ -1,0 +1,30 @@
+== isolation level ==
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+== Session A: BEGIN; UPDATE (uncommitted); sleep 5; COMMIT ==
+== Session B: SELECT during A's open transaction (before commit) ==
+ id |   val   
+----+---------
+  1 | initial
+(1 row)
+
+SESSION_A_BEGIN
+BEGIN
+UPDATE 1
+SESSION_A_UPDATED_UNCOMMITTED
+ pg_sleep 
+----------
+ 
+(1 row)
+
+COMMIT
+SESSION_A_COMMITTED
+== Session B: SELECT after A's commit ==
+ id |     val      
+----+--------------
+  1 | changed-by-A
+(1 row)
+

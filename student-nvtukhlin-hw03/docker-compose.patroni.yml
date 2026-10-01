@@ -1,0 +1,56 @@
+name: hw03-patroni
+
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.17
+    command:
+      - etcd
+      - --name=etcd0
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd:2380
+      - --initial-cluster=etcd0=http://etcd:2380
+      - --initial-cluster-state=new
+    volumes:
+      - etcd_data:/etcd-data
+    ports:
+      - "127.0.0.1:2379:2379"
+
+  pg1:
+    build: ./patroni
+    image: hw03-patroni:4.1.5
+    hostname: pg1
+    environment:
+      PATRONI_NAME: pg1
+      PATRONI_SUPERUSER_PASSWORD: ${PATRONI_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_PASSWORD: ${PATRONI_REPLICATION_PASSWORD}
+    volumes:
+      - pg1_data:/home/postgres/data
+    ports:
+      - "127.0.0.1:5441:5432"
+      - "127.0.0.1:8441:8008"
+    depends_on:
+      - etcd
+
+  pg2:
+    image: hw03-patroni:4.1.5
+    hostname: pg2
+    environment:
+      PATRONI_NAME: pg2
+      PATRONI_SUPERUSER_PASSWORD: ${PATRONI_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_PASSWORD: ${PATRONI_REPLICATION_PASSWORD}
+    volumes:
+      - pg2_data:/home/postgres/data
+    ports:
+      - "127.0.0.1:5442:5432"
+      - "127.0.0.1:8442:8008"
+    depends_on:
+      - etcd
+      - pg1
+
+volumes:
+  etcd_data:
+  pg1_data:
+  pg2_data:

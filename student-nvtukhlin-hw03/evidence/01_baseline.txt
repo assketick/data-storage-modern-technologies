@@ -1,0 +1,43 @@
+== baseline / narrow | table=analytics.earthquakes ==
+warmup: 4.253 ms
+5 runs (ms): 3.802, 5.002, 5.087, 4.949, 4.944
+median: 4.949 ms
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.00..2646.34 rows=1 width=75) (actual time=4.179..4.184 rows=1 loops=1)
+   Buffers: shared hit=1277
+   ->  Seq Scan on earthquakes  (cost=0.00..2646.22 rows=14 width=9) (actual time=1.448..4.141 rows=12 loops=1)
+         Filter: ((event_date >= '2023-06-01'::date) AND (event_date < '2023-06-08'::date) AND (net = 'nc'::text))
+         Rows Removed by Filter: 78229
+         Buffers: shared hit=1277
+ Planning:
+   Buffers: shared hit=107 read=6
+ Planning Time: 1.438 ms
+ Execution Time: 4.253 ms
+(10 rows)
+
+
+== baseline / wide | table=analytics.earthquakes ==
+warmup: 19.217 ms
+5 runs (ms): 15.714, 17.389, 15.112, 16.256, 14.157
+median: 15.714 ms
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3233.45..3233.49 rows=16 width=75) (actual time=19.136..19.137 rows=16 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1280
+   ->  HashAggregate  (cost=3232.89..3233.13 rows=16 width=75) (actual time=19.097..19.104 rows=16 loops=1)
+         Group Key: net
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=1277
+         ->  Seq Scan on earthquakes  (cost=0.00..2450.61 rows=78228 width=9) (actual time=0.007..5.752 rows=78241 loops=1)
+               Filter: ((event_date >= '2022-05-01'::date) AND (event_date < '2025-05-01'::date))
+               Buffers: shared hit=1277
+ Planning:
+   Buffers: shared hit=119
+ Planning Time: 0.472 ms
+ Execution Time: 19.217 ms
+(15 rows)
+
+

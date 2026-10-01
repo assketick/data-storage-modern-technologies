@@ -1,0 +1,68 @@
+== partitioned / narrow | table=analytics.earthquakes_part ==
+warmup: 0.060 ms
+5 runs (ms): 0.055, 0.070, 0.108, 0.065, 0.052
+median: 0.065 ms
+                                                                                        QUERY PLAN                                                                                        
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.29..36.91 rows=1 width=75) (actual time=0.035..0.035 rows=1 loops=1)
+   Buffers: shared hit=7
+   ->  Index Scan using earthquakes_part_2023_net_event_date_idx on earthquakes_part_2023 earthquakes_part  (cost=0.29..36.82 rows=10 width=9) (actual time=0.014..0.019 rows=12 loops=1)
+         Index Cond: ((net = 'nc'::text) AND (event_date >= '2023-06-01'::date) AND (event_date < '2023-06-08'::date))
+         Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=245
+ Planning Time: 0.471 ms
+ Execution Time: 0.060 ms
+(9 rows)
+
+
+== partitioned / wide | table=analytics.earthquakes_part ==
+warmup: 10.132 ms
+5 runs (ms): 8.110, 9.069, 8.154, 8.906, 8.399
+median: 8.399 ms
+                                                                                       QUERY PLAN                                                                                        
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3462.21..3462.25 rows=15 width=75) (actual time=8.985..10.069 rows=16 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1297
+   ->  Finalize GroupAggregate  (cost=3457.82..3461.92 rows=15 width=75) (actual time=8.953..10.056 rows=16 loops=1)
+         Group Key: earthquakes_part.net
+         Buffers: shared hit=1294
+         ->  Gather Merge  (cost=3457.82..3461.32 rows=30 width=75) (actual time=8.939..10.029 rows=44 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=1294
+               ->  Sort  (cost=2457.80..2457.83 rows=15 width=75) (actual time=5.710..5.711 rows=15 loops=3)
+                     Sort Key: earthquakes_part.net
+                     Sort Method: quicksort  Memory: 26kB
+                     Buffers: shared hit=1294
+                     Worker 0:  Sort Method: quicksort  Memory: 26kB
+                     Worker 1:  Sort Method: quicksort  Memory: 26kB
+                     ->  Partial HashAggregate  (cost=2457.32..2457.50 rows=15 width=75) (actual time=5.680..5.683 rows=15 loops=3)
+                           Group Key: earthquakes_part.net
+                           Batches: 1  Memory Usage: 24kB
+                           Buffers: shared hit=1278
+                           Worker 0:  Batches: 1  Memory Usage: 24kB
+                           Worker 1:  Batches: 1  Memory Usage: 24kB
+                           ->  Parallel Append  (cost=0.00..2131.35 rows=32597 width=9) (actual time=0.005..2.960 rows=26080 loops=3)
+                                 Buffers: shared hit=1278
+                                 ->  Parallel Seq Scan on earthquakes_part_2023 earthquakes_part_2  (cost=0.00..679.58 rows=15904 width=9) (actual time=0.009..0.613 rows=9013 loops=3)
+                                       Filter: ((event_date >= '2022-05-01'::date) AND (event_date < '2025-05-01'::date))
+                                       Buffers: shared hit=441
+                                 ->  Parallel Seq Scan on earthquakes_part_2024 earthquakes_part_3  (cost=0.00..629.18 rows=14677 width=9) (actual time=0.005..0.931 rows=12477 loops=2)
+                                       Filter: ((event_date >= '2022-05-01'::date) AND (event_date < '2025-05-01'::date))
+                                       Buffers: shared hit=409
+                                 ->  Parallel Seq Scan on earthquakes_part_2022 earthquakes_part_1  (cost=0.00..439.47 rows=10297 width=9) (actual time=0.003..1.122 rows=17507 loops=1)
+                                       Filter: ((event_date >= '2022-05-01'::date) AND (event_date < '2025-05-01'::date))
+                                       Buffers: shared hit=285
+                                 ->  Parallel Seq Scan on earthquakes_part_2025 earthquakes_part_4  (cost=0.00..220.13 rows=5141 width=9) (actual time=0.003..0.730 rows=8741 loops=1)
+                                       Filter: ((event_date >= '2022-05-01'::date) AND (event_date < '2025-05-01'::date))
+                                       Buffers: shared hit=143
+ Planning:
+   Buffers: shared hit=418
+ Planning Time: 0.864 ms
+ Execution Time: 10.132 ms
+(41 rows)
+
+

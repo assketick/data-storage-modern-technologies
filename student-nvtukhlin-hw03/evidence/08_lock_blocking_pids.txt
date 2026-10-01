@@ -1,0 +1,7 @@
+== correct blocking detection via pg_blocking_pids() ==
+ pid | state  | wait_event_type |  wait_event   | blocked_by |                            query                             
+-----+--------+-----------------+---------------+------------+--------------------------------------------------------------
+ 752 | active | Timeout         | PgSleep       | {}         | select pg_sleep(4);
+ 764 | active | Lock            | transactionid | {752}      | update analytics.mvcc_demo set val='changed-by-C-2' where id
+(2 rows)
+

@@ -1,0 +1,2 @@
+UPDATE 1
+docker compose -f docker-compose.perf.yml exec -T perf-db psql -U "$PERF_USER  0.06s user 0.05s system 2% cpu 5.273 total

@@ -1,0 +1,28 @@
+== Session A: BEGIN; UPDATE id=1 (held open) ==
+== Session C: UPDATE same row (will block on A's row lock) ==
+== pg_stat_activity / pg_locks while C is waiting ==
+ pid | state  | wait_event_type |  wait_event   |                            query                             
+-----+--------+-----------------+---------------+--------------------------------------------------------------
+ 697 | active | Timeout         | PgSleep       | select pg_sleep(6);
+ 703 | active | Lock            | transactionid | update analytics.mvcc_demo set val = 'changed-by-C' where id
+(2 rows)
+
+ blocked_pid | blocking_pid | blocked_mode | blocking_mode 
+-------------+--------------+--------------+---------------
+(0 rows)
+
+== session A log ==
+SESSION_A_BEGIN
+BEGIN
+UPDATE 1
+SESSION_A_UPDATED_HOLDING
+ pg_sleep 
+----------
+ 
+(1 row)
+
+COMMIT
+SESSION_A_COMMITTED
+== session C log (note elapsed time) ==
+UPDATE 1
+docker compose -f docker-compose.perf.yml exec -T perf-db psql -U "$PERF_USER  0.06s user 0.05s system 2% cpu 5.273 total

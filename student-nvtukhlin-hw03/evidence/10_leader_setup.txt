@@ -1,0 +1,29 @@
+== создаём БД и схему на лидере (pg2) ==
+CREATE DATABASE
+CREATE SCHEMA
+psql:/tmp/00_schema_base.sql:1: NOTICE:  schema "analytics" already exists, skipping
+CREATE SCHEMA
+psql:/tmp/00_schema_base.sql:3: NOTICE:  table "earthquakes" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+psql:/tmp/05_control_local.sql:1: NOTICE:  table "staging_control" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+COPY 212
+psql:/tmp/05_control_local.sql:12: NOTICE:  table "earthquakes_control" does not exist, skipping
+DROP TABLE
+SELECT 210
+DROP TABLE
+ net | events | avg_mag | max_mag 
+-----+--------+---------+---------
+ us  |    160 |    4.10 |    5.50
+ ak  |     15 |    2.87 |    3.60
+ nc  |     12 |    2.70 |    2.97
+ pr  |     11 |    3.11 |    3.88
+ ci  |      4 |    3.09 |    3.80
+ hv  |      3 |    2.93 |    3.22
+ uu  |      2 |    2.99 |    3.20
+ tx  |      2 |    2.50 |    2.50
+ uw  |      1 |    4.50 |    4.50
+(9 rows)
+

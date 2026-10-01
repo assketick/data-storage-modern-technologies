@@ -1,0 +1,9 @@
+us    events=160 avg_mag= 4.10 max_mag=5.5
+ak    events= 15 avg_mag= 2.87 max_mag=3.6
+nc    events= 12 avg_mag= 2.69 max_mag=2.97
+pr    events= 11 avg_mag= 3.11 max_mag=3.88
+ci    events=  4 avg_mag= 3.09 max_mag=3.8
+hv    events=  3 avg_mag= 2.93 max_mag=3.22
+tx    events=  2 avg_mag= 2.50 max_mag=2.5
+uu    events=  2 avg_mag= 2.99 max_mag=3.2
+uw    events=  1 avg_mag= 4.50 max_mag=4.5

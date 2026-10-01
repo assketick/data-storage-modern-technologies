@@ -1,0 +1,14 @@
+== попытка INSERT в текущую реплику (pg2) ==
+ERROR:  cannot execute INSERT in a read-only transaction
+exit_code=1
+== подтверждаем: строка не появилась ни на реплике, ни на лидере ==
+ count 
+-------
+     0
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+

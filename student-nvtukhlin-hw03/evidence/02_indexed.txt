@@ -1,0 +1,42 @@
+== indexed / narrow | table=analytics.earthquakes ==
+warmup: 0.132 ms
+5 runs (ms): 0.150, 0.061, 0.114, 0.056, 0.097
+median: 0.097 ms
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.29..60.79 rows=1 width=75) (actual time=0.069..0.073 rows=1 loops=1)
+   Buffers: shared hit=6 read=2
+   ->  Index Scan using idx_earthquakes_net_date on earthquakes  (cost=0.29..60.65 rows=17 width=9) (actual time=0.042..0.049 rows=12 loops=1)
+         Index Cond: ((net = 'nc'::text) AND (event_date >= '2023-06-01'::date) AND (event_date < '2023-06-08'::date))
+         Buffers: shared hit=6 read=2
+ Planning:
+   Buffers: shared hit=133 read=1
+ Planning Time: 0.396 ms
+ Execution Time: 0.132 ms
+(9 rows)
+
+
+== indexed / wide | table=analytics.earthquakes ==
+warmup: 28.160 ms
+5 runs (ms): 17.731, 15.193, 14.126, 14.999, 16.286
+median: 15.193 ms
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3233.37..3233.41 rows=14 width=75) (actual time=28.031..28.031 rows=16 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1280
+   ->  HashAggregate  (cost=3232.89..3233.10 rows=14 width=75) (actual time=27.978..27.982 rows=16 loops=1)
+         Group Key: net
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=1277
+         ->  Seq Scan on earthquakes  (cost=0.00..2450.61 rows=78228 width=9) (actual time=0.036..8.426 rows=78241 loops=1)
+               Filter: ((event_date >= '2022-05-01'::date) AND (event_date < '2025-05-01'::date))
+               Buffers: shared hit=1277
+ Planning:
+   Buffers: shared hit=149
+ Planning Time: 0.915 ms
+ Execution Time: 28.160 ms
+(15 rows)
+
+

@@ -1,0 +1,19 @@
+DROP TABLE
+CREATE TABLE
+COPY 212
+DROP TABLE
+SELECT 210
+DROP TABLE
+ net | events | avg_mag | max_mag 
+-----+--------+---------+---------
+ us  |    160 |    4.10 |    5.50
+ ak  |     15 |    2.87 |    3.60
+ nc  |     12 |    2.70 |    2.97
+ pr  |     11 |    3.11 |    3.88
+ ci  |      4 |    3.09 |    3.80
+ hv  |      3 |    2.93 |    3.22
+ uu  |      2 |    2.99 |    3.20
+ tx  |      2 |    2.50 |    2.50
+ uw  |      1 |    4.50 |    4.50
+(9 rows)
+

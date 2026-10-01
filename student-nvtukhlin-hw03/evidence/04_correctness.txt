@@ -1,0 +1,25 @@
+  check   | base  | part  
+----------+-------+-------
+ rowcount | 78241 | 78241
+(1 row)
+
+      check      | count 
+-----------------+-------
+ base_minus_part |     0
+(1 row)
+
+      check      | count 
+-----------------+-------
+ part_minus_base |     0
+(1 row)
+
+         check          | count 
+------------------------+-------
+ narrow_base_minus_part |     0
+(1 row)
+
+        check         | count 
+----------------------+-------
+ wide_base_minus_part |     0
+(1 row)
+
