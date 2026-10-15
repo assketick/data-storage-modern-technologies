@@ -1,0 +1,87 @@
+== docker host ==
+docker client=29.8.2 server=29.8.2
+host cpus=12 memory_bytes=9434566656 os=OrbStack arch=aarch64
+Docker Compose version v5.5.0
+
+== container resources (compose project: hw04) ==
+postgres image=postgres:17-alpine cpus_nano=4000000000 memory_bytes=3221225472
+clickhouse image=clickhouse/clickhouse-server:25.8 cpus_nano=4000000000 memory_bytes=3221225472
+
+== postgres ==
+                                            version                                             
+------------------------------------------------------------------------------------------------
+ PostgreSQL 17.11 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+              name               | setting | unit 
+---------------------------------+---------+------
+ TimeZone                        | UTC     | 
+ autovacuum                      | on      | 
+ effective_cache_size            | 524288  | 8kB
+ jit                             | on      | 
+ jit_above_cost                  | 100000  | 
+ max_parallel_workers            | 8       | 
+ max_parallel_workers_per_gather | 2       | 
+ random_page_cost                | 4       | 
+ shared_buffers                  | 16384   | 8kB
+ work_mem                        | 4096    | kB
+(10 rows)
+
+      indexname      |                                    indexdef                                     
+---------------------+---------------------------------------------------------------------------------
+ events_date_idx     | CREATE INDEX events_date_idx ON quakes.events USING btree (event_date)
+ events_net_date_idx | CREATE INDEX events_net_date_idx ON quakes.events USING btree (net, event_date)
+ events_pkey         | CREATE UNIQUE INDEX events_pkey ON quakes.events USING btree (event_id)
+(3 rows)
+
+    relname     | n_live_tup | n_dead_tup |          last_vacuum          |         last_analyze          |       last_autoanalyze        |    heap    | indexes 
+----------------+------------+------------+-------------------------------+-------------------------------+-------------------------------+------------+---------
+ events         |     233680 |          0 | 2026-10-14 17:04:14.168165+00 | 2026-10-14 17:04:14.279951+00 |                               | 35 MB      | 14 MB
+ events_staging |       1070 |          0 |                               |                               | 2026-10-14 17:04:39.917871+00 | 168 kB     | 0 bytes
+ load_log       |          4 |          0 |                               |                               |                               | 8192 bytes | 0 bytes
+(3 rows)
+
+
+== clickhouse ==
+   ┌─version───┬─server_timezone─┬─max_threads─┐
+1. │ 25.8.33.6 │ UTC             │           4 │
+   └───────────┴─────────────────┴─────────────┘
+   ┌─name──────────────────────────┬─value─────┬─changed─┐
+1. │ log_queries                   │ 1         │       0 │
+2. │ max_block_size                │ 65409     │       0 │
+3. │ max_memory_usage              │ 0         │       0 │
+4. │ max_threads                   │ 'auto(4)' │       0 │
+5. │ optimize_aggregation_in_order │ 0         │       0 │
+6. │ use_query_cache               │ 0         │       0 │
+7. │ use_uncompressed_cache        │ 0         │       0 │
+   └───────────────────────────────┴───────────┴─────────┘
+   ┌─name────────────────────┬─value──────┐
+1. │ background_pool_size    │ 16         │
+2. │ mark_cache_size         │ 5368709120 │
+3. │ max_server_memory_usage │ 2899102924 │
+4. │ uncompressed_cache_size │ 8589934592 │
+   └─────────────────────────┴────────────┘
+   ┌─name────────────────────┬─value────┐
+1. │ index_granularity       │ 8192     │
+2. │ index_granularity_bytes │ 10485760 │
+   └─────────────────────────┴──────────┘
+   ┌─name──────────────┬─engine───────────────┬─sorting_key───────────────┬─primary_key───────────────┬─partition_key─┐
+1. │ events_by_date    │ ReplacingMergeTree   │ event_date, net, event_id │ event_date, net, event_id │               │
+2. │ events_by_net     │ ReplacingMergeTree   │ net, event_date, event_id │ net, event_date, event_id │               │
+3. │ events_landing    │ Null                 │                           │                           │               │
+4. │ mart_daily_net    │ AggregatingMergeTree │ event_date, net           │ event_date, net           │               │
+5. │ mv_events_by_date │ MaterializedView     │                           │                           │               │
+6. │ mv_events_by_net  │ MaterializedView     │                           │                           │               │
+7. │ mv_mart_daily_net │ MaterializedView     │                           │                           │               │
+   └───────────────────┴──────────────────────┴───────────────────────────┴───────────────────────────┴───────────────┘
+   ┌─table──────────┬─active_parts─┬───rows─┬─marks─┬─compressed─┬─uncompressed─┐
+1. │ events_by_date │            1 │ 233680 │    30 │ 10.75 MiB  │ 21.75 MiB    │
+2. │ events_by_net  │            1 │ 233680 │    30 │ 10.39 MiB  │ 21.75 MiB    │
+3. │ mart_daily_net │            1 │  18589 │     4 │ 418.44 KiB │ 1.05 MiB     │
+   └────────────────┴──────────────┴────────┴───────┴────────────┴──────────────┘
+   ┌─running_merges─┐
+1. │              0 │
+   └────────────────┘
+   ┌─unfinished_mutations─┐
+1. │                    0 │
+   └──────────────────────┘

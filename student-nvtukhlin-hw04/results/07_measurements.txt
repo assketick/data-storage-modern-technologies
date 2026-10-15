@@ -1,0 +1,14 @@
+measurement tag=hw04-a0921cb6, warmup=1, measured runs=5
+meters: postgres=EXPLAIN (ANALYZE, BUFFERS) Execution Time, server side; clickhouse=system.query_log event_time_microseconds - query_start_time_microseconds, server side
+
+query    system / variant                                                 median      min      max  reads                                        all runs, ms
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+q1_net   postgres / heap + btree(net, event_date) + btree(event_date)      3.990    3.751    4.640  shared hit=2553 read=0 workers=0             4.504;3.751;3.793;3.990;4.640
+q1_net   clickhouse / events_by_date: ReplacingMergeTree ORDER BY (event_date, net, event_id)    3.591    2.961    4.020  rows=233680 bytes=2804160 marks=29           3.671;3.591;3.317;2.961;4.020
+q1_net   clickhouse / events_by_net: ReplacingMergeTree ORDER BY (net, event_date, event_id)    2.375    2.054    2.648  rows=8192 bytes=98304 marks=1                2.416;2.054;2.129;2.648;2.375
+q2_week  postgres / heap + btree(net, event_date) + btree(event_date)      0.194    0.186    0.236  shared hit=18 read=0 workers=0               0.236;0.193;0.203;0.186;0.194
+q2_week  clickhouse / events_by_date: ReplacingMergeTree ORDER BY (event_date, net, event_id)    2.105    2.018    2.203  rows=8192 bytes=98304 marks=1                2.018;2.203;2.105;2.047;2.189
+q2_week  clickhouse / events_by_net: ReplacingMergeTree ORDER BY (net, event_date, event_id)    2.848    2.708    2.927  rows=78032 bytes=936990 marks=10             2.927;2.902;2.848;2.708;2.771
+q3_wide  postgres / heap + btree(net, event_date) + btree(event_date)     26.133   25.215   67.356  shared hit=4523 read=0 workers=2             25.215;27.283;26.133;25.777;67.356
+q3_wide  clickhouse / events_by_date: ReplacingMergeTree ORDER BY (event_date, net, event_id)    5.708    5.153    8.160  rows=233680 bytes=4907280 marks=29           5.708;5.305;5.153;5.898;8.160
+q3_wide  clickhouse / events_by_net: ReplacingMergeTree ORDER BY (net, event_date, event_id)    7.560    5.803   11.731  rows=233680 bytes=4907280 marks=29           7.551;11.731;7.560;7.763;5.803

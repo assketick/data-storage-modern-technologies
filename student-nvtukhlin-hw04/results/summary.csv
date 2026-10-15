@@ -1,0 +1,10 @@
+system,variant,query,runs,warmup_ms,times_ms,median_ms,min_ms,max_ms,read_rows,read_bytes,selected_marks,shared_hit_blocks,shared_read_blocks,workers_launched,result_rows
+postgres,"heap + btree(net, event_date) + btree(event_date)",q1_net,5,3.868,4.504;3.751;3.793;3.990;4.640,3.99,3.751,4.64,,,,2553,0,0,96
+clickhouse,"events_by_date: ReplacingMergeTree ORDER BY (event_date, net, event_id)",q1_net,5,3.818,3.671;3.591;3.317;2.961;4.020,3.591,2.961,4.02,233680,2804160,29,,,,96
+clickhouse,"events_by_net: ReplacingMergeTree ORDER BY (net, event_date, event_id)",q1_net,5,2.733,2.416;2.054;2.129;2.648;2.375,2.375,2.054,2.648,8192,98304,1,,,,96
+postgres,"heap + btree(net, event_date) + btree(event_date)",q2_week,5,0.192,0.236;0.193;0.203;0.186;0.194,0.194,0.186,0.236,,,,18,0,0,9
+clickhouse,"events_by_date: ReplacingMergeTree ORDER BY (event_date, net, event_id)",q2_week,5,1.9,2.018;2.203;2.105;2.047;2.189,2.105,2.018,2.203,8192,98304,1,,,,9
+clickhouse,"events_by_net: ReplacingMergeTree ORDER BY (net, event_date, event_id)",q2_week,5,2.785,2.927;2.902;2.848;2.708;2.771,2.848,2.708,2.927,78032,936990,10,,,,9
+postgres,"heap + btree(net, event_date) + btree(event_date)",q3_wide,5,25.835,25.215;27.283;26.133;25.777;67.356,26.133,25.215,67.356,,,,4523,0,2,138
+clickhouse,"events_by_date: ReplacingMergeTree ORDER BY (event_date, net, event_id)",q3_wide,5,7.207,5.708;5.305;5.153;5.898;8.160,5.708,5.153,8.16,233680,4907280,29,,,,138
+clickhouse,"events_by_net: ReplacingMergeTree ORDER BY (net, event_date, event_id)",q3_wide,5,11.139,7.551;11.731;7.560;7.763;5.803,7.56,5.803,11.731,233680,4907280,29,,,,138

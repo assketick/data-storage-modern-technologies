@@ -1,0 +1,46 @@
+
+=== repair: merge raw tables, rebuild mart days >= 2025-04-01 from deduplicated events_by_net ===
+clickhouse> select 'events_by_net' as table_name, count() as physical_rows, uniqExact(event_id) as distinct_event_id, (select count() from quakes.events_by_net final) as rows_with_final from quakes.events_by_net union all select 'events_by_date', count(), uniqExact(event_id), (select count() from quakes.events_by_date final) from quakes.events_by_date
+   ┌─table_name─────┬─physical_rows─┬─distinct_event_id─┬─rows_with_final─┐
+1. │ events_by_net  │        233680 │            233680 │          233680 │
+2. │ events_by_date │        233680 │            233680 │          233680 │
+   └────────────────┴───────────────┴───────────────────┴─────────────────┘
+clickhouse> select countIf(event_date < '2025-04-01') as history_rows, countIf(event_date >= '2025-04-01') as new_rows_physical, uniqExactIf((event_date, net), event_date >= '2025-04-01') as new_keys, sumIf(events, event_date >= '2025-04-01') as new_events_sum, (select count() from system.parts where database = 'quakes' and table = 'mart_daily_net' and active) as active_parts from quakes.mart_daily_net
+   ┌─history_rows─┬─new_rows_physical─┬─new_keys─┬─new_events_sum─┬─active_parts─┐
+1. │        18397 │               192 │      192 │           2113 │            1 │
+   └──────────────┴───────────────────┴──────────┴────────────────┴──────────────┘
+postgres>   select event_date, net, count(*) as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max, coalesce(sum(depth_km), 0) as depth_sum, count(depth_km) as depth_cnt, avg(magnitude) as mag_avg from quakes.events where event_type = 'earthquake' group by event_date, net order by event_date, net
+clickhouse> select event_date, net, sum(events) as events, sum(mag_sum) as mag_sum, max(mag_max) as mag_max, sum(depth_sum) as depth_sum, sum(depth_cnt) as depth_cnt from quakes.mart_daily_net group by event_date, net order by event_date, net
+mart quakes.mart_daily_net (grain: event_date x net) vs direct aggregation of postgres quakes.events
+  keys: postgres=18589 clickhouse=18589 | physical rows in mart table=18589
+  events: postgres=231560 clickhouse=231560
+  only_in_postgres=0 only_in_clickhouse=0
+  avg check: max |mag_sum/events (mart) - avg(magnitude) (postgres)| = 4.982E-17 (tolerance 1E-12)
+  keys with event_date >= 2025-04-01: 192, events=2113; sample:
+    event_date  net  pg.events ch.events     pg.avg     ch.avg
+    2025-04-01  ak           6         6   3.533333   3.533333
+    2025-04-01  ci           3         3   2.746667   2.746667
+    2025-04-01  nc           1         1   2.940000   2.940000
+    2025-04-01  nn           1         1   3.500000   3.500000
+    2025-04-01  pr           5         5   3.002000   3.002000
+    2025-04-01  tx           1         1   2.500000   2.500000
+RESULT: MART MATCHES SOURCE
+source: data/prepared/{history,batch_1,batch_2}.tsv, latest version per event_id by updated_time
+full row-by-row comparison of all 13 columns (decimals compared by value, times to the millisecond):
+  postgres.quakes.events           rows= 233680 unique_ids= 233680 duplicate_ids=0 missing=0 extra=0 mismatched_values=0 -> OK
+  clickhouse.events_by_net FINAL   rows= 233680 unique_ids= 233680 duplicate_ids=0 missing=0 extra=0 mismatched_values=0 -> OK
+  clickhouse.events_by_date FINAL  rows= 233680 unique_ids= 233680 duplicate_ids=0 missing=0 extra=0 mismatched_values=0 -> OK
+
+aggregate fingerprint:
+  dataset                             rows            sum(magnitude)  min(event_time)          max(event_time)         
+  source files                      233680      874971.0087598640929  2017-05-01 00:06:06.560  2025-04-30 23:56:05.370 
+  postgres.quakes.events            233680      874971.0087598640929  2017-05-01 00:06:06.560  2025-04-30 23:56:05.370 
+  clickhouse.events_by_net FINAL    233680      874971.0087598640929  2017-05-01 00:06:06.560  2025-04-30 23:56:05.370 
+  clickhouse.events_by_date FINAL   233680      874971.0087598640929  2017-05-01 00:06:06.560  2025-04-30 23:56:05.370 
+
+business key uniqueness in storage:
+  postgres quakes.events: rows=233680 distinct_event_id=233680 (primary key event_id)
+  clickhouse events_by_net: physical_rows=233680 distinct_event_id=233680 rows_with_final=233680
+  clickhouse events_by_date: physical_rows=233680 distinct_event_id=233680 rows_with_final=233680
+
+RESULT: TRANSFER OK

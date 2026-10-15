@@ -1,0 +1,44 @@
+select extract(year from event_date)::int as year,
+       net,
+       count(*) as events,
+       sum(magnitude) as mag_sum,
+       max(magnitude) as mag_max,
+       sum(depth_km) as depth_sum,
+       count(depth_km) as depth_cnt
+from quakes.events
+where event_type = 'earthquake'
+group by 1, 2
+order by 1, 2
+
+
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=18625.09..25596.92 rows=23368 width=119) (actual time=33.657..35.715 rows=138 loops=1)
+   Group Key: ((EXTRACT(year FROM event_date))::integer), net
+   Buffers: shared hit=4523
+   ->  Gather Merge  (cost=18625.09..24078.00 rows=46736 width=119) (actual time=33.647..35.144 rows=388 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=4523
+         ->  Sort  (cost=17625.06..17683.48 rows=23368 width=119) (actual time=31.666..31.670 rows=129 loops=3)
+               Sort Key: ((EXTRACT(year FROM event_date))::integer), net
+               Sort Method: quicksort  Memory: 48kB
+               Buffers: shared hit=4523
+               Worker 0:  Sort Method: quicksort  Memory: 47kB
+               Worker 1:  Sort Method: quicksort  Memory: 48kB
+               ->  Partial HashAggregate  (cost=14331.64..15929.45 rows=23368 width=119) (actual time=31.507..31.590 rows=129 loops=3)
+                     Group Key: (EXTRACT(year FROM event_date))::integer, net
+                     Planned Partitions: 4  Batches: 1  Memory Usage: 529kB
+                     Buffers: shared hit=4493
+                     Worker 0:  Batches: 1  Memory Usage: 529kB
+                     Worker 1:  Batches: 1  Memory Usage: 529kB
+                     ->  Parallel Seq Scan on events  (cost=0.00..6192.41 rows=96465 width=19) (actual time=0.011..18.679 rows=77187 loops=3)
+                           Filter: (event_type = 'earthquake'::text)
+                           Rows Removed by Filter: 707
+                           Buffers: shared hit=4493
+ Planning:
+   Buffers: shared hit=161
+ Planning Time: 0.762 ms
+ Execution Time: 35.868 ms
+(27 rows)
+

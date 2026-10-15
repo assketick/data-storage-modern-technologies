@@ -1,0 +1,53 @@
+
+=== mart before new data ===
+clickhouse> select countIf(event_date < '2025-04-01') as history_rows, countIf(event_date >= '2025-04-01') as new_rows_physical, uniqExactIf((event_date, net), event_date >= '2025-04-01') as new_keys, sumIf(events, event_date >= '2025-04-01') as new_events_sum, (select count() from system.parts where database = 'quakes' and table = 'mart_daily_net' and active) as active_parts from quakes.mart_daily_net
+   ┌─history_rows─┬─new_rows_physical─┬─new_keys─┬─new_events_sum─┬─active_parts─┐
+1. │        18397 │                 0 │        0 │              0 │            1 │
+   └──────────────┴───────────────────┴──────────┴────────────────┴──────────────┘
+
+=== new batch 1 (April 2025, even rows) ===
+postgres> psql -v file=/data/batch_1.tsv -v batch=batch_1 -f sql/pg/02_load_batch.sql   (copy into staging, upsert by event_id, newer updated_time wins)
+  batch  | staged_rows | inserted_or_updated | events_total 
+---------+-------------+---------------------+--------------
+ batch_1 |        1071 |                1071 |       232610
+
+clickhouse> insert into quakes.events_landing format TabSeparated < data/prepared/batch_1.tsv   (1071 rows; Null engine -> MVs -> events_by_net, events_by_date, mart_daily_net)
+
+=== mart after batch_1 ===
+clickhouse> select countIf(event_date < '2025-04-01') as history_rows, countIf(event_date >= '2025-04-01') as new_rows_physical, uniqExactIf((event_date, net), event_date >= '2025-04-01') as new_keys, sumIf(events, event_date >= '2025-04-01') as new_events_sum, (select count() from system.parts where database = 'quakes' and table = 'mart_daily_net' and active) as active_parts from quakes.mart_daily_net
+   ┌─history_rows─┬─new_rows_physical─┬─new_keys─┬─new_events_sum─┬─active_parts─┐
+1. │        18397 │               148 │      148 │           1055 │            2 │
+   └──────────────┴───────────────────┴──────────┴────────────────┴──────────────┘
+clickhouse mart, physical rows of key (2025-04-01, us):
+clickhouse> select event_date, net, events, mag_sum, mag_max from quakes.mart_daily_net where event_date = '2025-04-01' and net = 'us' order by events
+   ┌─event_date─┬─net─┬─events─┬─mag_sum─┬─mag_max─┐
+1. │ 2025-04-01 │ us  │     32 │   128.9 │     5.1 │
+   └────────────┴─────┴────────┴─────────┴─────────┘
+clickhouse mart, key merged at read time (group by):
+clickhouse> select event_date, net, sum(events) as events_total, sum(mag_sum) as mag_sum_total, max(mag_max) as mag_max_total, toDecimal128(sum(mag_sum), 15) / sum(events) as mag_avg from quakes.mart_daily_net where event_date = '2025-04-01' and net = 'us' group by event_date, net
+   ┌─event_date─┬─net─┬─events_total─┬─mag_sum_total─┬─mag_max_total─┬──mag_avg─┐
+1. │ 2025-04-01 │ us  │           32 │         128.9 │           5.1 │ 4.028125 │
+   └────────────┴─────┴──────────────┴───────────────┴───────────────┴──────────┘
+postgres, direct aggregation of quakes.events for the same key:
+postgres> select event_date, net, count(*) as events_total, sum(magnitude) as mag_sum_total, max(magnitude) as mag_max_total, trunc(avg(magnitude), 15) as mag_avg from quakes.events where event_date = '2025-04-01' and net = 'us' and event_type = 'earthquake' group by event_date, net
+ event_date | net | events_total |    mag_sum_total    |   mag_max_total   |      mag_avg      
+------------+-----+--------------+---------------------+-------------------+-------------------
+ 2025-04-01 | us  |           32 | 128.900000000000000 | 5.100000000000000 | 4.028125000000000
+(1 row)
+
+postgres>   select event_date, net, count(*) as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max, coalesce(sum(depth_km), 0) as depth_sum, count(depth_km) as depth_cnt, avg(magnitude) as mag_avg from quakes.events where event_type = 'earthquake' group by event_date, net order by event_date, net
+clickhouse> select event_date, net, sum(events) as events, sum(mag_sum) as mag_sum, max(mag_max) as mag_max, sum(depth_sum) as depth_sum, sum(depth_cnt) as depth_cnt from quakes.mart_daily_net group by event_date, net order by event_date, net
+mart quakes.mart_daily_net (grain: event_date x net) vs direct aggregation of postgres quakes.events
+  keys: postgres=18545 clickhouse=18545 | physical rows in mart table=18545
+  events: postgres=230502 clickhouse=230502
+  only_in_postgres=0 only_in_clickhouse=0
+  avg check: max |mag_sum/events (mart) - avg(magnitude) (postgres)| = 4.982E-17 (tolerance 1E-12)
+  keys with event_date >= 2025-04-01: 148, events=1055; sample:
+    event_date  net  pg.events ch.events     pg.avg     ch.avg
+    2025-04-01  ak           3         3   3.700000   3.700000
+    2025-04-01  ci           2         2   2.835000   2.835000
+    2025-04-01  pr           2         2   3.025000   3.025000
+    2025-04-01  tx           1         1   2.500000   2.500000
+    2025-04-01  us          32        32   4.028125   4.028125
+    2025-04-02  ak           2         2   2.800000   2.800000
+RESULT: MART MATCHES SOURCE

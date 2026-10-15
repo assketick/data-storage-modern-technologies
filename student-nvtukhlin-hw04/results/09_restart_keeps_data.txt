@@ -1,0 +1,12 @@
+== main project after docker compose stop + start (done by scripts/clean_check.sh) ==
+SERVICE      STATUS
+clickhouse   Up 8 seconds (healthy)
+postgres     Up 8 seconds (healthy)
+ pg_events | pg_distinct 
+-----------+-------------
+    233680 |      233680
+(1 row)
+
+   ┌─ch_events_by_net─┬─ch_events_by_date─┬─mart_events─┐
+1. │           233680 │            233680 │      231560 │
+   └──────────────────┴───────────────────┴─────────────┘

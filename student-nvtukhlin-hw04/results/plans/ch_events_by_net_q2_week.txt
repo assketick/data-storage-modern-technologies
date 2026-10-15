@@ -1,0 +1,33 @@
+select net,
+       count() as events,
+       sum(magnitude) as mag_sum,
+       max(magnitude) as mag_max
+from quakes.events_by_net
+where event_date >= toDate('2024-06-01') and event_date < toDate('2024-06-08')
+  and event_type = 'earthquake'
+group by net
+order by net
+
+
+== EXPLAIN indexes = 1 ==
+Expression (Project names)
+  Sorting (Sorting for ORDER BY)
+    Expression ((Before ORDER BY + Projection))
+      Aggregating
+        Expression (Before GROUP BY)
+          Expression ((WHERE + Change column names to column identifiers))
+            ReadFromMergeTree (quakes.events_by_net)
+            Indexes:
+              PrimaryKey
+                Keys:
+                  event_date
+                Condition: and((event_date in (-Inf, 19881]), (event_date in [19875, +Inf)))
+                Parts: 1/1
+                Granules: 10/29
+                Search Algorithm: generic exclusion search
+                Ranges: 5
+
+== EXPLAIN ESTIMATE ==
+   ┌─database─┬─table─────────┬─parts─┬──rows─┬─marks─┐
+1. │ quakes   │ events_by_net │     1 │ 78032 │    10 │
+   └──────────┴───────────────┴───────┴───────┴───────┘

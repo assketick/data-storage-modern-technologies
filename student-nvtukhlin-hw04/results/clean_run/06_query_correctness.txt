@@ -1,0 +1,32 @@
+
+## q1_net
+postgres>   select date_trunc('month', event_date)::date as month, count(*) as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max from quakes.events where net = 'nc' and event_type = 'earthquake' group by 1 order by 1
+clickhouse> select toStartOfMonth(event_date) as month, count() as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max from quakes.{table} where net = 'nc' and event_type = 'earthquake' group by month order by month
+postgres rows=96, first rows:
+    2017-05-01 | 27 | 74.8 | 3.96
+    2017-06-01 | 37 | 106.3 | 4.03
+    2017-07-01 | 55 | 157.94 | 5.08
+  vs clickhouse.events_by_net: rows=96 only_in_postgres=0 only_in_clickhouse=0 same_order=True -> MATCH
+  vs clickhouse.events_by_date: rows=96 only_in_postgres=0 only_in_clickhouse=0 same_order=True -> MATCH
+
+## q2_week
+postgres>   select net, count(*) as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max from quakes.events where event_date >= date '2024-06-01' and event_date < date '2024-06-08' and event_type = 'earthquake' group by net order by net
+clickhouse> select net, count() as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max from quakes.{table} where event_date >= toDate('2024-06-01') and event_date < toDate('2024-06-08') and event_type = 'earthquake' group by net order by net
+postgres rows=9, first rows:
+    ak | 30 | 87.8 | 4.4
+    ci | 17 | 54.8 | 4.57
+    hv | 72 | 206.05 | 4.1
+  vs clickhouse.events_by_net: rows=9 only_in_postgres=0 only_in_clickhouse=0 same_order=True -> MATCH
+  vs clickhouse.events_by_date: rows=9 only_in_postgres=0 only_in_clickhouse=0 same_order=True -> MATCH
+
+## q3_wide
+postgres>   select extract(year from event_date)::int as year, net, count(*) as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max, sum(depth_km) as depth_sum, count(depth_km) as depth_cnt from quakes.events where event_type = 'earthquake' group by 1, 2 order by 1, 2
+clickhouse> select toYear(event_date) as year, net, count() as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max, sum(depth_km) as depth_sum, count(depth_km) as depth_cnt from quakes.{table} where event_type = 'earthquake' group by year, net order by year, net
+postgres rows=138, first rows:
+    2017 | ak | 1310 | 3820.8 | 5.6 | 55891.6 | 1310
+    2017 | ci | 215 | 633.9 | 4.33 | 1867.1 | 215
+    2017 | hv | 150 | 429.96 | 5.28 | 2119.617 | 150
+  vs clickhouse.events_by_net: rows=138 only_in_postgres=0 only_in_clickhouse=0 same_order=True -> MATCH
+  vs clickhouse.events_by_date: rows=138 only_in_postgres=0 only_in_clickhouse=0 same_order=True -> MATCH
+
+RESULT: ALL QUERY RESULTS MATCH

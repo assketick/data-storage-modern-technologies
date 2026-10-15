@@ -1,0 +1,32 @@
+select toStartOfMonth(event_date) as month,
+       count() as events,
+       sum(magnitude) as mag_sum,
+       max(magnitude) as mag_max
+from quakes.events_by_date
+where net = 'nc' and event_type = 'earthquake'
+group by month
+order by month
+
+
+== EXPLAIN indexes = 1 ==
+Expression (Project names)
+  Sorting (Sorting for ORDER BY)
+    Expression ((Before ORDER BY + Projection))
+      Aggregating
+        Expression (Before GROUP BY)
+          Expression ((WHERE + Change column names to column identifiers))
+            ReadFromMergeTree (quakes.events_by_date)
+            Indexes:
+              PrimaryKey
+                Keys:
+                  net
+                Condition: (net in ['nc', 'nc'])
+                Parts: 1/1
+                Granules: 29/29
+                Search Algorithm: generic exclusion search
+                Ranges: 1
+
+== EXPLAIN ESTIMATE ==
+   ┌─database─┬─table──────────┬─parts─┬───rows─┬─marks─┐
+1. │ quakes   │ events_by_date │     1 │ 233680 │    29 │
+   └──────────┴────────────────┴───────┴────────┴───────┘

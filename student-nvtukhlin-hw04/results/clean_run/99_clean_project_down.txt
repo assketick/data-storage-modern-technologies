@@ -1,0 +1,25 @@
+results of the clean project:
+RESULT: TRANSFER OK
+RESULT: MART MATCHES SOURCE
+RESULT: MART MATCHES SOURCE
+RESULT: MART MATCHES SOURCE
+RESULT: MART MATCHES SOURCE
+RESULT: TRANSFER OK
+RESULT: MART MISMATCH
+RESULT: MART MATCHES SOURCE
+RESULT: TRANSFER OK
+RESULT: ALL QUERY RESULTS MATCH
+ Container hw04clean-clickhouse-1 Stopping 
+ Container hw04clean-postgres-1 Stopping 
+ Container hw04clean-postgres-1 Stopped 
+ Container hw04clean-postgres-1 Removing 
+ Container hw04clean-postgres-1 Removed 
+ Container hw04clean-clickhouse-1 Stopped 
+ Container hw04clean-clickhouse-1 Removing 
+ Container hw04clean-clickhouse-1 Removed 
+ Volume hw04clean_pg_data Removing 
+ Volume hw04clean_ch_data Removing 
+ Network hw04clean_default Removing 
+ Volume hw04clean_ch_data Removed 
+ Volume hw04clean_pg_data Removed 
+ Network hw04clean_default Removed 

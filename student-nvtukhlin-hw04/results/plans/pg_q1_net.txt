@@ -1,0 +1,35 @@
+select date_trunc('month', event_date)::date as month,
+       count(*) as events,
+       sum(magnitude) as mag_sum,
+       max(magnitude) as mag_max
+from quakes.events
+where net = 'nc' and event_type = 'earthquake'
+group by 1
+order by 1
+
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=5135.73..5141.82 rows=2435 width=76) (actual time=4.053..4.055 rows=96 loops=1)
+   Sort Key: ((date_trunc('month'::text, (event_date)::timestamp with time zone))::date)
+   Sort Method: quicksort  Memory: 29kB
+   Buffers: shared hit=2553
+   ->  HashAggregate  (cost=4950.07..4998.77 rows=2435 width=76) (actual time=3.996..4.020 rows=96 loops=1)
+         Group Key: (date_trunc('month'::text, (event_date)::timestamp with time zone))::date
+         Batches: 1  Memory Usage: 177kB
+         Buffers: shared hit=2550
+         ->  Bitmap Heap Scan on events  (cost=64.79..4898.29 rows=5178 width=10) (actual time=0.555..3.468 rows=5072 loops=1)
+               Recheck Cond: (net = 'nc'::text)
+               Filter: (event_type = 'earthquake'::text)
+               Rows Removed by Filter: 3
+               Heap Blocks: exact=2539
+               Buffers: shared hit=2550
+               ->  Bitmap Index Scan on events_net_date_idx  (cost=0.00..63.50 rows=5227 width=0) (actual time=0.374..0.374 rows=5075 loops=1)
+                     Index Cond: (net = 'nc'::text)
+                     Buffers: shared hit=11
+ Planning:
+   Buffers: shared hit=149
+ Planning Time: 0.445 ms
+ Execution Time: 4.133 ms
+(21 rows)
+

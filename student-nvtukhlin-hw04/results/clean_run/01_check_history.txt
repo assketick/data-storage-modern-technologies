@@ -1,0 +1,31 @@
+
+=== transfer check after history ===
+source: data/prepared/{history}.tsv, latest version per event_id by updated_time
+full row-by-row comparison of all 13 columns (decimals compared by value, times to the millisecond):
+  postgres.quakes.events           rows= 231539 unique_ids= 231539 duplicate_ids=0 missing=0 extra=0 mismatched_values=0 -> OK
+  clickhouse.events_by_net FINAL   rows= 231539 unique_ids= 231539 duplicate_ids=0 missing=0 extra=0 mismatched_values=0 -> OK
+  clickhouse.events_by_date FINAL  rows= 231539 unique_ids= 231539 duplicate_ids=0 missing=0 extra=0 mismatched_values=0 -> OK
+
+aggregate fingerprint:
+  dataset                             rows            sum(magnitude)  min(event_time)          max(event_time)         
+  source files                      231539      866572.4685928154417  2017-05-01 00:06:06.560  2025-03-31 23:56:53.173 
+  postgres.quakes.events            231539      866572.4685928154417  2017-05-01 00:06:06.560  2025-03-31 23:56:53.173 
+  clickhouse.events_by_net FINAL    231539      866572.4685928154417  2017-05-01 00:06:06.560  2025-03-31 23:56:53.173 
+  clickhouse.events_by_date FINAL   231539      866572.4685928154417  2017-05-01 00:06:06.560  2025-03-31 23:56:53.173 
+
+business key uniqueness in storage:
+  postgres quakes.events: rows=231539 distinct_event_id=231539 (primary key event_id)
+  clickhouse events_by_net: physical_rows=231539 distinct_event_id=231539 rows_with_final=231539
+  clickhouse events_by_date: physical_rows=231539 distinct_event_id=231539 rows_with_final=231539
+
+RESULT: TRANSFER OK
+
+=== mart check on history ===
+postgres>   select event_date, net, count(*) as events, sum(magnitude) as mag_sum, max(magnitude) as mag_max, coalesce(sum(depth_km), 0) as depth_sum, count(depth_km) as depth_cnt, avg(magnitude) as mag_avg from quakes.events where event_type = 'earthquake' group by event_date, net order by event_date, net
+clickhouse> select event_date, net, sum(events) as events, sum(mag_sum) as mag_sum, max(mag_max) as mag_max, sum(depth_sum) as depth_sum, sum(depth_cnt) as depth_cnt from quakes.mart_daily_net group by event_date, net order by event_date, net
+mart quakes.mart_daily_net (grain: event_date x net) vs direct aggregation of postgres quakes.events
+  keys: postgres=18397 clickhouse=18397 | physical rows in mart table=18397
+  events: postgres=229447 clickhouse=229447
+  only_in_postgres=0 only_in_clickhouse=0
+  avg check: max |mag_sum/events (mart) - avg(magnitude) (postgres)| = 4.982E-17 (tolerance 1E-12)
+RESULT: MART MATCHES SOURCE

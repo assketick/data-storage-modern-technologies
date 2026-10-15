@@ -1,0 +1,32 @@
+select net,
+       count(*) as events,
+       sum(magnitude) as mag_sum,
+       max(magnitude) as mag_max
+from quakes.events
+where event_date >= date '2024-06-01' and event_date < date '2024-06-08'
+  and event_type = 'earthquake'
+group by net
+order by net
+
+
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=32.03..32.07 rows=17 width=75) (actual time=0.159..0.159 rows=9 loops=1)
+   Sort Key: net
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=18
+   ->  HashAggregate  (cost=31.47..31.68 rows=17 width=75) (actual time=0.143..0.145 rows=9 loops=1)
+         Group Key: net
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=15
+         ->  Index Scan using events_date_idx on events  (cost=0.29..26.83 rows=464 width=9) (actual time=0.013..0.067 rows=583 loops=1)
+               Index Cond: ((event_date >= '2024-06-01'::date) AND (event_date < '2024-06-08'::date))
+               Filter: (event_type = 'earthquake'::text)
+               Rows Removed by Filter: 3
+               Buffers: shared hit=15
+ Planning:
+   Buffers: shared hit=157
+ Planning Time: 0.423 ms
+ Execution Time: 0.198 ms
+(17 rows)
+

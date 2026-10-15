@@ -1,0 +1,27 @@
+clean project: hw04clean, started at 2026-10-14T17:05:01Z
+ Volume hw04clean_pg_data Creating 
+ Volume hw04clean_pg_data Creating 
+ Network hw04clean_default Creating 
+ Volume hw04clean_ch_data Creating 
+ Volume hw04clean_ch_data Creating 
+ Network hw04clean_default Creating 
+ Volume hw04clean_ch_data Created 
+ Volume hw04clean_ch_data Created 
+ Volume hw04clean_pg_data Created 
+ Volume hw04clean_pg_data Created 
+ Network hw04clean_default Created 
+ Network hw04clean_default Created 
+ Container hw04clean-postgres-1 Creating 
+ Container hw04clean-clickhouse-1 Creating 
+ Container hw04clean-postgres-1 Created 
+ Container hw04clean-clickhouse-1 Created 
+ Container hw04clean-clickhouse-1 Starting 
+ Container hw04clean-postgres-1 Starting 
+ Container hw04clean-clickhouse-1 Started 
+ Container hw04clean-postgres-1 Started 
+NAME                     IMAGE                               COMMAND                  SERVICE      CREATED        STATUS                                     PORTS
+hw04clean-clickhouse-1   clickhouse/clickhouse-server:25.8   "/entrypoint.sh"         clickhouse   1 second ago   Up Less than a second (health: starting)   9009/tcp, 127.0.0.1:8124->8123/tcp, 127.0.0.1:9100->9000/tcp
+hw04clean-postgres-1     postgres:17-alpine                  "docker-entrypoint.s…"   postgres     1 second ago   Up Less than a second (health: starting)   127.0.0.1:5450->5432/tcp
+DRIVER    VOLUME NAME
+local     hw04clean_ch_data
+local     hw04clean_pg_data

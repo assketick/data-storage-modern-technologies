@@ -1,0 +1,20 @@
+
+=== schema: postgres ===
+
+=== schema: clickhouse (Null landing -> 2 ReplacingMergeTree via MVs) ===
+
+=== load history (event_date < 2025-04-01) ===
+postgres> psql -v file=/data/history.tsv -v batch=history -f sql/pg/02_load_batch.sql   (copy into staging, upsert by event_id, newer updated_time wins)
+  batch  | staged_rows | inserted_or_updated | events_total 
+---------+-------------+---------------------+--------------
+ history |      231539 |              231539 |       231539
+
+clickhouse> insert into quakes.events_landing format TabSeparated < data/prepared/history.tsv   (231539 rows; Null engine -> MVs -> events_by_net, events_by_date, mart_daily_net)
+
+=== postgres indexes + vacuum analyze ===
+
+=== mart: create target table + incremental MV, backfill history from events_by_net ===
+clickhouse> select countIf(event_date < '2025-04-01') as history_rows, countIf(event_date >= '2025-04-01') as new_rows_physical, uniqExactIf((event_date, net), event_date >= '2025-04-01') as new_keys, sumIf(events, event_date >= '2025-04-01') as new_events_sum, (select count() from system.parts where database = 'quakes' and table = 'mart_daily_net' and active) as active_parts from quakes.mart_daily_net
+   ┌─history_rows─┬─new_rows_physical─┬─new_keys─┬─new_events_sum─┬─active_parts─┐
+1. │        18397 │                 0 │        0 │              0 │            1 │
+   └──────────────┴───────────────────┴──────────┴────────────────┴──────────────┘
