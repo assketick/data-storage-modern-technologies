@@ -1,0 +1,24 @@
+{'cluster': 0, 'points': 2744, 'rms_radius': 1.1077389455167872, 'nearest_center_distance': 2.3039119788729012, 'kdist_median': 0.6405253410339355, 'kdist_p90': 0.8466274440288544}
+{'cluster': 1, 'points': 1767, 'rms_radius': 1.2949306429971952, 'nearest_center_distance': 4.094954144653742, 'kdist_median': 0.772063672542572, 'kdist_p90': 1.0075300455093383}
+{'cluster': 2, 'points': 1305, 'rms_radius': 1.6213075820085634, 'nearest_center_distance': 3.5350409039690254, 'kdist_median': 1.0084174871444702, 'kdist_p90': 1.3053649902343754}
+{'cluster': 3, 'points': 1903, 'rms_radius': 1.233173611194056, 'nearest_center_distance': 2.3039119788729012, 'kdist_median': 0.782010018825531, 'kdist_p90': 1.005057454109192}
+{'cluster': 4, 'points': 157, 'rms_radius': 3.5864326241055653, 'nearest_center_distance': 4.145680362682979, 'kdist_median': 3.1088922023773193, 'kdist_p90': 3.881013059616089}
+{'cluster': 5, 'points': 1235, 'rms_radius': 1.2152521034027601, 'nearest_center_distance': 2.5308131874105633, 'kdist_median': 0.7406954765319824, 'kdist_p90': 0.9885022521018982}
+{'cluster': 6, 'points': 564, 'rms_radius': 1.6192507871337112, 'nearest_center_distance': 3.450377058574234, 'kdist_median': 1.1171274185180664, 'kdist_p90': 1.450875437259674}
+{'eps': 0.5398, 'kdist_quantile': 0.05, 'min_pts': 16, 'clusters': 6, 'noise_share': 0.8195348837209302, 'largest_share': 0.14160206718346252, 'largest_sizes': '1370 164 149 30 17 16'}
+{'eps': 0.6574, 'kdist_quantile': 0.25, 'min_pts': 16, 'clusters': 3, 'noise_share': 0.4824806201550388, 'largest_share': 0.3413953488372093, 'largest_sizes': '3303 893 811'}
+{'eps': 0.7755, 'kdist_quantile': 0.5, 'min_pts': 16, 'clusters': 3, 'noise_share': 0.2558139534883721, 'largest_share': 0.5560723514211886, 'largest_sizes': '5380 1495 325'}
+{'eps': 0.9379, 'kdist_quantile': 0.75, 'min_pts': 16, 'clusters': 4, 'noise_share': 0.09333333333333334, 'largest_share': 0.5958656330749355, 'largest_sizes': '5765 1732 963 312'}
+{'eps': 1.1445, 'kdist_quantile': 0.9, 'min_pts': 16, 'clusters': 2, 'noise_share': 0.03193798449612403, 'largest_share': 0.7862532299741603, 'largest_sizes': '7607 1759'}
+{'eps': 1.3071, 'kdist_quantile': 0.95, 'min_pts': 16, 'clusters': 2, 'noise_share': 0.023875968992248062, 'largest_share': 0.7942118863049096, 'largest_sizes': '7684 1760'}
+{'eps': 3.1058, 'kdist_quantile': 0.99, 'min_pts': 16, 'clusters': 1, 'noise_share': 0.002377260981912145, 'largest_share': 0.9976227390180878, 'largest_sizes': '9652'}
+{'threshold': 0.25, 'cf_entries': 7588, 'points_per_entry': 1.2750395361096467, 'singletons': 5837, 'entries_over_1_percent': 0, 'largest_sizes': '6 6 6 5 5 4 4 4'}
+{'threshold': 0.5, 'cf_entries': 3006, 'points_per_entry': 3.218562874251497, 'singletons': 1223, 'entries_over_1_percent': 0, 'largest_sizes': '44 32 30 30 29 27 26 25'}
+{'threshold': 0.75, 'cf_entries': 938, 'points_per_entry': 10.31449893390192, 'singletons': 317, 'entries_over_1_percent': 7, 'largest_sizes': '170 123 109 106 102 99 99 96'}
+{'threshold': 1.0, 'cf_entries': 332, 'points_per_entry': 29.14156626506024, 'singletons': 124, 'entries_over_1_percent': 30, 'largest_sizes': '824 546 484 357 238 228 216 211'}
+{'threshold': 1.25, 'cf_entries': 166, 'points_per_entry': 58.28313253012048, 'singletons': 68, 'entries_over_1_percent': 17, 'largest_sizes': '1841 1173 1155 1067 824 544 513 244'}
+{'threshold': 1.5, 'cf_entries': 98, 'points_per_entry': 98.72448979591837, 'singletons': 35, 'entries_over_1_percent': 9, 'largest_sizes': '1892 1818 1764 1216 909 838 454 287'}
+{'threshold': 1.75, 'cf_entries': 69, 'points_per_entry': 140.2173913043478, 'singletons': 23, 'entries_over_1_percent': 6, 'largest_sizes': '2933 1919 1764 1292 1015 538 23 10'}
+{'threshold': 2.0, 'cf_entries': 54, 'points_per_entry': 179.16666666666666, 'singletons': 15, 'entries_over_1_percent': 6, 'largest_sizes': '2978 1918 1765 1294 997 535 16 15'}
+{'threshold': 2.5, 'cf_entries': 24, 'points_per_entry': 403.125, 'singletons': 3, 'entries_over_1_percent': 5, 'largest_sizes': '4633 1758 1288 1262 557 24 23 20'}
+{'threshold': 3.0, 'cf_entries': 1, 'points_per_entry': 9675.0, 'singletons': 0, 'entries_over_1_percent': 1, 'largest_sizes': '9675'}

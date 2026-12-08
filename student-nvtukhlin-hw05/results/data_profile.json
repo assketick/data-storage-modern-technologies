@@ -1,0 +1,197 @@
+{
+  "schema_version": "hw05.v1",
+  "seed": 20261208,
+  "rows_generated": 1200000,
+  "rows_dropped_infinite": 2398,
+  "rows_working": 1187927,
+  "rows_control": 9675,
+  "dimension": 8,
+  "partitions": 12,
+  "control_sha256": "15de5244f81a380480f1cdcb3cd353b9e78995633677bd40167a60dd645fd94f",
+  "control_matches_committed_sha256": true,
+  "generate_seconds": 6.51,
+  "prepare_seconds": 16.2,
+  "bad_values_in_raw": {
+    "avg_check_rub|inf": 2398,
+    "session_minutes|null": 11897,
+    "discount_share|nan": 6239
+  },
+  "clipped_values_in_working": {
+    "orders_90d": 6541,
+    "avg_check_rub": 11880,
+    "recency_days": 0,
+    "sessions_30d": 6684,
+    "session_minutes": 11762,
+    "discount_share": 5909,
+    "return_share": 5940,
+    "night_share": 5940
+  },
+  "fitted_on_working_part": {
+    "orders_90d": {
+      "clip_low": 1.0,
+      "median": 5.0,
+      "clip_high": 45.0,
+      "mean": 1.7239896662874874,
+      "std": 0.7227761625055856
+    },
+    "avg_check_rub": {
+      "clip_low": 428.48984088,
+      "median": 1693.831039,
+      "clip_high": 35684.839517529996,
+      "mean": 7.594875917649293,
+      "std": 0.856066255294479
+    },
+    "recency_days": {
+      "clip_low": 0.0,
+      "median": 16.053181,
+      "clip_high": 90.0,
+      "mean": 26.659544248657557,
+      "std": 23.995500010612606
+    },
+    "sessions_30d": {
+      "clip_low": 1.0,
+      "median": 17.0,
+      "clip_high": 104.0,
+      "mean": 2.6580789415776565,
+      "std": 0.9381888242233634
+    },
+    "session_minutes": {
+      "clip_low": 1.3662080800000003,
+      "median": 8.362324,
+      "clip_high": 45.716536999999974,
+      "mean": 2.2117014139149016,
+      "std": 0.5643069125191192
+    },
+    "discount_share": {
+      "clip_low": 0.0,
+      "median": 0.29954899999999995,
+      "clip_high": 0.9888050250000004,
+      "mean": 0.35703371216391094,
+      "std": 0.24376231231971085
+    },
+    "return_share": {
+      "clip_low": 0.0,
+      "median": 0.058207,
+      "clip_high": 0.7605188399999961,
+      "mean": 0.08724488958883757,
+      "std": 0.11788821201764273
+    },
+    "night_share": {
+      "clip_low": 0.0,
+      "median": 0.142499,
+      "clip_high": 0.7989626799999923,
+      "mean": 0.1812093099544006,
+      "std": 0.14863848633882654
+    }
+  },
+  "summary_working_before_rules": {
+    "orders_90d": {
+      "min": 0.0,
+      "mean": 6.276219835057205,
+      "max": 60.0,
+      "std": 5.990685889925046
+    },
+    "avg_check_rub": {
+      "min": 100.154835,
+      "mean": 3555.4919730623033,
+      "max": 1992543.8934000002,
+      "std": 14520.207319314417
+    },
+    "recency_days": {
+      "min": 0.0,
+      "mean": 26.659544248657557,
+      "max": 90.0,
+      "std": 23.995500010612606
+    },
+    "sessions_30d": {
+      "min": 0.0,
+      "mean": 19.869583737047815,
+      "max": 2380.0,
+      "std": 28.6152107909831
+    },
+    "session_minutes": {
+      "min": 0.201124,
+      "mean": 9.740510567183891,
+      "max": 60.0,
+      "std": 6.740557661855518
+    },
+    "discount_share": {
+      "min": 0.0,
+      "mean": 0.35738272995616743,
+      "max": 1.0,
+      "std": 0.2444898000862568
+    },
+    "return_share": {
+      "min": 0.0,
+      "mean": 0.08783513355787041,
+      "max": 0.999928,
+      "std": 0.1215946919547912
+    },
+    "night_share": {
+      "min": 0.0,
+      "mean": 0.18165873412170888,
+      "max": 1.0,
+      "std": 0.15068562374550687
+    }
+  },
+  "summary_working_prepared": {
+    "orders_90d": {
+      "min": -1.42622645737791,
+      "mean": -3.549394313201834e-12,
+      "max": 2.9118997545596876,
+      "std": 1.0000000000000078
+    },
+    "avg_check_rub": {
+      "min": -1.7899056532043949,
+      "mean": -2.54814895269336e-13,
+      "max": 3.3731423256110125,
+      "std": 0.9999999999999998
+    },
+    "recency_days": {
+      "min": -1.1110226599515205,
+      "mean": -9.139050268430402e-16,
+      "max": 2.6396805952502995,
+      "std": 0.999999999999996
+    },
+    "sessions_30d": {
+      "min": -2.0943883686146973,
+      "mean": -1.5423821871481952e-12,
+      "max": 2.12737708769028,
+      "std": 0.9999999999999969
+    },
+    "session_minutes": {
+      "min": -2.3930465432314083,
+      "mean": 8.439708838653397e-15,
+      "max": 2.892746417262879,
+      "std": 0.9999999999999977
+    },
+    "discount_share": {
+      "min": -1.4646797069090687,
+      "mean": -4.5928189698645646e-14,
+      "max": 2.591751394315125,
+      "std": 0.9999999999999978
+    },
+    "return_share": {
+      "min": -0.7400645755470514,
+      "mean": 6.929078714305454e-15,
+      "max": 5.711121908528045,
+      "std": 0.999999999999999
+    },
+    "night_share": {
+      "min": -1.2191277940043588,
+      "mean": -7.224809461577389e-15,
+      "max": 4.156079527326467,
+      "std": 1.0000000000000044
+    }
+  },
+  "environment": {
+    "spark_version": "3.5.9",
+    "spark.master": "spark://spark-master:7077",
+    "spark.executor.memory": "1600m",
+    "spark.executor.cores": "3",
+    "spark.cores.max": "6",
+    "spark.driver.memory": "1500m",
+    "executors": 2,
+    "total_cores": 6
+  }
+}

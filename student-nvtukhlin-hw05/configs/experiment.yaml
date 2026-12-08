@@ -1,0 +1,21 @@
+partitions: 12
+kmeans:
+  max_iter: 100
+  tol: 0.0001
+  wcss_rtol: 1.0e-9
+  empty_cluster: farthest_point
+elbow:
+  init: kmeans++
+  ks: [3, 4, 5, 6, 7, 8, 9, 10]
+  seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  rule: "локоть — k с максимальным расстоянием до хорды на нормированной кривой минимального WCSS; кандидаты — он и k+1; выбирается больший силуэт, при равенстве до 0.001 — больший ARI между запусками"
+silhouette:
+  salt: silhouette
+  percent: 10
+init_study:
+  methods: [random, kmeans++]
+  seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  main_run: "k-means++ с наименьшим WCSS среди этих seed, при равенстве до 1e-6 — меньший seed"
+compare:
+  seeds: [11, 12, 13, 14, 15]
+  repeats: 3

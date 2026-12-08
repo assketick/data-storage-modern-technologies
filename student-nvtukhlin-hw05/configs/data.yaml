@@ -1,0 +1,54 @@
+schema_version: hw05.v1
+object: "клиент онлайн-сервиса: агрегаты его поведения за окно наблюдения"
+id: "id — целое 0..rows-1, стабильный уникальный номер клиента"
+source: "собственный генератор src/prepare_data.py, внешних данных нет"
+license: "данные синтетические, созданы для ДЗ, ограничений на использование нет"
+algorithm: >-
+  все случайные числа получаются из xxhash64(id, соль, seed), поэтому строка зависит только от id и seed.
+  Нормальные числа — преобразование Бокса-Мюллера. Клиент попадает в один из шести сегментов или в шум,
+  признаки внутри сегмента независимы: лог-нормальные (kind: log) или нормальные (kind: linear) с обрезкой по [lo, hi].
+seed: 20261208
+rows: 1200000
+partitions: 12
+paths:
+  raw: /work/data/raw
+  prepared: /work/data/prepared
+  truth: /work/data/truth
+  predictions: /work/data/predictions
+control:
+  path: /work/tests/data/control.csv
+  buckets: 1000
+  take_buckets: 8
+  max_rows: 10000
+features:
+  - {name: orders_90d, meaning: "число заказов за 90 дней", unit: "шт.", kind: log, lo: 0, hi: 60, integer: true}
+  - {name: avg_check_rub, meaning: "средний чек", unit: "руб.", kind: log, lo: 100, hi: 40000, integer: false}
+  - {name: recency_days, meaning: "дней с последнего заказа", unit: "дни", kind: linear, lo: 0, hi: 90, integer: false}
+  - {name: sessions_30d, meaning: "число сессий за 30 дней", unit: "шт.", kind: log, lo: 0, hi: 120, integer: true}
+  - {name: session_minutes, meaning: "средняя длительность сессии", unit: "мин", kind: log, lo: 0.2, hi: 60, integer: false}
+  - {name: discount_share, meaning: "доля заказов со скидкой", unit: "0..1", kind: linear, lo: 0, hi: 1, integer: false}
+  - {name: return_share, meaning: "доля возвращённых заказов", unit: "0..1", kind: linear, lo: 0, hi: 1, integer: false}
+  - {name: night_share, meaning: "доля активности ночью", unit: "0..1", kind: linear, lo: 0, hi: 1, integer: false}
+segments:
+  - {name: regular,   weight: 0.28, center: [9, 1800, 8, 18, 7, 0.25, 0.05, 0.12],    spread: [0.35, 0.35, 4, 0.35, 0.35, 0.10, 0.03, 0.06]}
+  - {name: premium,   weight: 0.12, center: [4, 9500, 18, 10, 12, 0.08, 0.06, 0.10],  spread: [0.35, 0.35, 8, 0.40, 0.35, 0.05, 0.04, 0.06]}
+  - {name: bargain,   weight: 0.20, center: [7, 900, 14, 24, 9, 0.75, 0.08, 0.15],    spread: [0.40, 0.35, 7, 0.35, 0.35, 0.12, 0.04, 0.07]}
+  - {name: dormant,   weight: 0.18, center: [1.2, 1500, 68, 1.5, 3, 0.30, 0.04, 0.12], spread: [0.30, 0.50, 12, 0.40, 0.40, 0.15, 0.03, 0.07]}
+  - {name: browser,   weight: 0.14, center: [1.5, 1600, 40, 30, 16, 0.30, 0.05, 0.45], spread: [0.35, 0.45, 14, 0.40, 0.35, 0.14, 0.04, 0.14]}
+  - {name: returner,  weight: 0.06, center: [8, 3200, 12, 16, 10, 0.35, 0.42, 0.18],  spread: [0.40, 0.40, 6, 0.40, 0.35, 0.14, 0.12, 0.08]}
+noise:
+  weight: 0.02
+  rule: "каждый признак равномерно на [lo, hi]"
+corruption:
+  - {feature: session_minutes, kind: "null", share: 0.01}
+  - {feature: discount_share, kind: nan, share: 0.005}
+  - {feature: avg_check_rub, kind: inf, share: 0.002}
+  - {feature: avg_check_rub, kind: outlier, share: 0.003, factor: 50}
+  - {feature: sessions_30d, kind: outlier, share: 0.003, factor: 20}
+rules:
+  infinite: "строка с +inf или -inf в любом признаке удаляется: значение испорчено и не восстанавливается"
+  missing: "null и NaN заменяются медианой признака по рабочей части"
+  outliers: "значения обрезаются по точным квантилям рабочей части (clip_quantiles)"
+  transform: "kind: log -> log1p, kind: linear -> без изменений"
+  scaling: "z = (x - mean) / std, mean и std по рабочей части; контрольный набор только преобразуется"
+clip_quantiles: [0.005, 0.995]

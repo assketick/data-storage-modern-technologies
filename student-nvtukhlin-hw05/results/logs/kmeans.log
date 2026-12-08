@@ -1,0 +1,2 @@
+26/12/08 08:34:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+k=7 init=kmeans++ seed=4 n=1187927 iterations=14 stop=tol WCSS=2233043.917 counts=[336955, 213617, 164819, 236065, 19643, 147313, 69515]

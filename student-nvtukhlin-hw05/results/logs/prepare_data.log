@@ -1,0 +1,3 @@
+26/12/08 08:12:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 08:12:26 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+working=1187927 control=9675 sha256=15de5244f81a380480f1cdcb3cd353b9e78995633677bd40167a60dd645fd94f matches_committed=True

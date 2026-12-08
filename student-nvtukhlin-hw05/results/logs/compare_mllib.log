@@ -1,0 +1,18 @@
+26/12/08 08:38:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 08:39:03 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+{'implementation': 'mllib', 'run_kind': 'warmup', 'seed': 11, 'repeat': 0, 'iterations': 19, 'fit_seconds': 8.1815, 'assign_seconds': 0.3281}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 11, 'repeat': 1, 'iterations': 19, 'fit_seconds': 3.9302, 'assign_seconds': 0.0866}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 12, 'repeat': 1, 'iterations': 73, 'fit_seconds': 8.7411, 'assign_seconds': 0.0732}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 13, 'repeat': 1, 'iterations': 19, 'fit_seconds': 3.3942, 'assign_seconds': 0.0764}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 14, 'repeat': 1, 'iterations': 22, 'fit_seconds': 3.1212, 'assign_seconds': 0.0593}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 15, 'repeat': 1, 'iterations': 19, 'fit_seconds': 2.7648, 'assign_seconds': 0.0599}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 11, 'repeat': 2, 'iterations': 19, 'fit_seconds': 2.5909, 'assign_seconds': 0.0701}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 12, 'repeat': 2, 'iterations': 73, 'fit_seconds': 7.347, 'assign_seconds': 0.0576}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 13, 'repeat': 2, 'iterations': 19, 'fit_seconds': 2.8595, 'assign_seconds': 0.0801}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 14, 'repeat': 2, 'iterations': 22, 'fit_seconds': 2.7794, 'assign_seconds': 0.0854}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 15, 'repeat': 2, 'iterations': 19, 'fit_seconds': 2.5666, 'assign_seconds': 0.0559}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 11, 'repeat': 3, 'iterations': 19, 'fit_seconds': 2.4773, 'assign_seconds': 0.0655}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 12, 'repeat': 3, 'iterations': 73, 'fit_seconds': 8.5133, 'assign_seconds': 0.0599}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 13, 'repeat': 3, 'iterations': 19, 'fit_seconds': 2.5083, 'assign_seconds': 0.0786}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 14, 'repeat': 3, 'iterations': 22, 'fit_seconds': 3.0457, 'assign_seconds': 0.0548}
+{'implementation': 'mllib', 'run_kind': 'measured', 'seed': 15, 'repeat': 3, 'iterations': 19, 'fit_seconds': 2.4586, 'assign_seconds': 0.0632}

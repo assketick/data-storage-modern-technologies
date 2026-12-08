@@ -1,0 +1,43 @@
+name: hw05
+
+x-spark: &spark
+  build: .
+  image: hw05-spark:3.5.9
+  volumes:
+    - ./:/work
+  environment:
+    SPARK_CONF_DIR: /work/configs/spark
+
+x-worker: &worker
+  <<: *spark
+  command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "3", "--memory", "2g", "spark://spark-master:7077"]
+  depends_on: [spark-master]
+  cpus: 3
+  mem_limit: 3g
+
+services:
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    command: ["spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    cpus: 1
+    mem_limit: 1g
+
+  spark-worker-1:
+    <<: *worker
+    hostname: spark-worker-1
+
+  spark-worker-2:
+    <<: *worker
+    hostname: spark-worker-2
+
+  spark-client:
+    <<: *spark
+    hostname: spark-client
+    depends_on: [spark-master]
+    ports:
+      - "127.0.0.1:4040:4040"
+    cpus: 2
+    mem_limit: 3g

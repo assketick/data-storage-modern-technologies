@@ -1,0 +1,11 @@
+26/12/08 08:43:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 08:43:39 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+{'seed': 11, 'own_iterations': 11, 'wcss_own': 2233043.916990886, 'wcss_mllib': 2233043.916990886, 'wcss_rel_diff': 0.0, 'max_center_coordinate_diff': 4.440892098500626e-16}
+{'seed': 12, 'own_iterations': 16, 'wcss_own': 2233043.916990886, 'wcss_mllib': 2233043.9169908864, 'wcss_rel_diff': 2.0853207756667677e-16, 'max_center_coordinate_diff': 8.881784197001252e-16}
+{'seed': 13, 'own_iterations': 86, 'wcss_own': 2436453.235508758, 'wcss_mllib': 2436453.235508758, 'wcss_rel_diff': 0.0, 'max_center_coordinate_diff': 4.440892098500626e-16}
+{'seed': 14, 'own_iterations': 15, 'wcss_own': 2233043.9169908855, 'wcss_mllib': 2233043.916990886, 'wcss_rel_diff': 2.0853207756667682e-16, 'max_center_coordinate_diff': 8.881784197001252e-16}
+{'seed': 15, 'own_iterations': 12, 'wcss_own': 2233043.916990886, 'wcss_mllib': 2233043.916990886, 'wcss_rel_diff': 0.0, 'max_center_coordinate_diff': 4.440892098500626e-16}
+| Реализация | N | d | k | Разделы | Итерации | WCSS | Силуэт | Обучение, с | Назначение, с | Пиковая память |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PySpark без MLlib | 1187927 | 8 | 7 | 12 | 15 (11–86) | 2233044 (2233044–2436453) | 0.6565 | 6.92 (5.72–26.84) | 1.55 | 2139 МБ на исполнитель |
+| Spark MLlib | 1187927 | 8 | 7 | 12 | 19 (19–73) | 2421605 (2389632–2986969) | 0.5074 | 2.86 (2.46–8.74) | 0.07 | 1308 МБ на исполнитель |

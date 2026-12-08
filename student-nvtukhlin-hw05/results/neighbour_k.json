@@ -1,0 +1,111 @@
+{
+  "k=6": {
+    "seed": 4,
+    "wcss": 2486499.005625892,
+    "clusters_by_true_segment": [
+      {
+        "premium": 171,
+        "browser": 702,
+        "regular": 329445,
+        "noise": 277,
+        "returner": 5549,
+        "dormant": 23,
+        "bargain": 3148
+      },
+      {
+        "dormant": 213597,
+        "noise": 9,
+        "browser": 17
+      },
+      {
+        "noise": 2228,
+        "browser": 163906,
+        "returner": 22,
+        "dormant": 35,
+        "bargain": 15,
+        "regular": 1
+      },
+      {
+        "regular": 758,
+        "dormant": 14,
+        "bargain": 234027,
+        "browser": 547,
+        "returner": 653,
+        "noise": 376
+      },
+      {
+        "returner": 64860,
+        "noise": 19684,
+        "bargain": 1
+      },
+      {
+        "bargain": 702,
+        "noise": 1367,
+        "premium": 142475,
+        "returner": 858,
+        "dormant": 192,
+        "regular": 1470,
+        "browser": 798
+      }
+    ]
+  },
+  "k=8": {
+    "seed": 4,
+    "wcss": 2163596.8427239037,
+    "clusters_by_true_segment": [
+      {
+        "premium": 170,
+        "browser": 664,
+        "regular": 329445,
+        "noise": 127,
+        "returner": 3193,
+        "dormant": 24,
+        "bargain": 3137
+      },
+      {
+        "noise": 8,
+        "dormant": 213590,
+        "browser": 17
+      },
+      {
+        "noise": 306,
+        "browser": 163910,
+        "returner": 18,
+        "dormant": 37,
+        "bargain": 15,
+        "regular": 1
+      },
+      {
+        "dormant": 14,
+        "regular": 759,
+        "bargain": 234037,
+        "browser": 532,
+        "returner": 395,
+        "noise": 141
+      },
+      {
+        "noise": 12239,
+        "returner": 15
+      },
+      {
+        "bargain": 656,
+        "noise": 420,
+        "premium": 142476,
+        "returner": 545,
+        "dormant": 196,
+        "regular": 1469,
+        "browser": 780
+      },
+      {
+        "returner": 67769,
+        "noise": 1351
+      },
+      {
+        "browser": 67,
+        "noise": 9349,
+        "bargain": 48,
+        "returner": 7
+      }
+    ]
+  }
+}

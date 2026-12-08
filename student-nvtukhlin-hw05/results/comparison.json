@@ -1,0 +1,138 @@
+{
+  "silhouette_rows": 118751,
+  "implementations": {
+    "own": {
+      "measured_runs": 15,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "load_seconds": 5.493,
+      "peak_memory": [
+        {
+          "executor": "1",
+          "jvm_rss_mb": 1528.4,
+          "python_rss_mb": 610.4,
+          "jvm_heap_mb": 1068.9
+        },
+        {
+          "executor": "0",
+          "jvm_rss_mb": 1510.4,
+          "python_rss_mb": 608.9,
+          "jvm_heap_mb": 945.6
+        }
+      ],
+      "peak_rss_per_executor_mb": [
+        2138.8,
+        2119.3
+      ],
+      "resources": {
+        "spark_version": "3.5.9",
+        "spark.master": "spark://spark-master:7077",
+        "spark.executor.memory": "1600m",
+        "spark.executor.cores": "3",
+        "spark.cores.max": "6",
+        "spark.driver.memory": "1500m",
+        "executors": 2,
+        "total_cores": 6
+      },
+      "iterations": {
+        "median": 15,
+        "min": 11,
+        "max": 86
+      },
+      "wcss": {
+        "median": 2233043.916990886,
+        "min": 2233043.916990886,
+        "max": 2436453.235508758
+      },
+      "silhouette": {
+        "median": 0.6564728565681082,
+        "min": 0.5293969139375306,
+        "max": 0.6564728565681082
+      },
+      "fit_seconds": {
+        "median": 6.9205,
+        "min": 5.7224,
+        "max": 26.842
+      },
+      "assign_seconds": {
+        "median": 1.5538,
+        "min": 1.39,
+        "max": 1.8817
+      },
+      "convert_seconds": 1.3789,
+      "init_seconds": 1.7737,
+      "loop_seconds": 3.6941,
+      "fit_seconds_per_iteration": 0.48707999999999996
+    },
+    "mllib": {
+      "measured_runs": 15,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "load_seconds": 5.727,
+      "peak_memory": [
+        {
+          "executor": "1",
+          "jvm_rss_mb": 1290.0,
+          "python_rss_mb": 0.0,
+          "jvm_heap_mb": 875.7
+        },
+        {
+          "executor": "0",
+          "jvm_rss_mb": 1307.6,
+          "python_rss_mb": 0.0,
+          "jvm_heap_mb": 887.4
+        }
+      ],
+      "peak_rss_per_executor_mb": [
+        1290.0,
+        1307.6
+      ],
+      "resources": {
+        "spark_version": "3.5.9",
+        "spark.master": "spark://spark-master:7077",
+        "spark.executor.memory": "1600m",
+        "spark.executor.cores": "3",
+        "spark.cores.max": "6",
+        "spark.driver.memory": "1500m",
+        "executors": 2,
+        "total_cores": 6
+      },
+      "iterations": {
+        "median": 19,
+        "min": 19,
+        "max": 73
+      },
+      "wcss": {
+        "median": 2421605.0313399006,
+        "min": 2389632.2715339432,
+        "max": 2986968.574125239
+      },
+      "silhouette": {
+        "median": 0.5073724771519446,
+        "min": 0.42595548233176667,
+        "max": 0.5909394855914663
+      },
+      "fit_seconds": {
+        "median": 2.8595,
+        "min": 2.4586,
+        "max": 8.7411
+      },
+      "assign_seconds": {
+        "median": 0.0655,
+        "min": 0.0548,
+        "max": 0.0866
+      },
+      "fit_seconds_per_iteration": 0.1350842105263158
+    }
+  }
+}
