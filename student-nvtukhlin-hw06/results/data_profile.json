@@ -1,0 +1,71 @@
+{
+  "schema_version": "hw06.v1",
+  "schema": "struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double,split_bucket:int,split:string>",
+  "path": "/work/data/hw06",
+  "generator": {
+    "rows": 10000000,
+    "hash_function": "xxhash64 (Spark, seed 42)",
+    "feature_salts": [
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "noise"
+    ],
+    "split_salt": "split",
+    "label_rule": "2*x1 - 1.3*x2 + sin(6*x3) + 0.8*x4*x5 + 0.4*(noise - 0.5) > 0.7",
+    "split_buckets": {
+      "train": [
+        0,
+        70
+      ],
+      "valid": [
+        70,
+        85
+      ],
+      "test": [
+        85,
+        100
+      ]
+    }
+  },
+  "features": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+  ],
+  "generate_and_write_seconds": 12.97,
+  "splits": [
+    {
+      "split": "train",
+      "rows": 6998732,
+      "distinct_ids": 6998732,
+      "positive_share": 0.44873857150123764,
+      "min_bucket": 0,
+      "max_bucket": 69
+    },
+    {
+      "split": "valid",
+      "rows": 1499922,
+      "distinct_ids": 1499922,
+      "positive_share": 0.44871199969065056,
+      "min_bucket": 70,
+      "max_bucket": 84
+    },
+    {
+      "split": "test",
+      "rows": 1501346,
+      "distinct_ids": 1501346,
+      "positive_share": 0.44886521827746567,
+      "min_bucket": 85,
+      "max_bucket": 99
+    }
+  ],
+  "total_rows": 10000000,
+  "total_distinct_ids": 10000000,
+  "ids_in_more_than_one_split": 0,
+  "null_splits": 0
+}

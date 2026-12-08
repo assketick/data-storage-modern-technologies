@@ -1,0 +1,190 @@
+26/12/06 14:29:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=11]
+      +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+         +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[9] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=11]
+      +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+         +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[9] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
++- Sort [id#289L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=100]
+      +- Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+         +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#297), (split#297 = valid)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[27] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Sort [id#289L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=100]
+      +- Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+         +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#297), (split#297 = valid)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[27] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
++- Sort [id#578L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=189]
+      +- Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+         +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#586), (split#586 = test)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[45] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Sort [id#578L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=189]
+      +- Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+         +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#586), (split#586 = test)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[45] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:29:32 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
++- Project [id#578L, label#584, UDF(UDF(UDF(features#605)))[1] AS p1#1662]
+   +- InMemoryTableScan [features#605, id#578L, label#584]
+         +- InMemoryRelation [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, features#605], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#578L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=225]
+                           +- *(1) Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters:... MapPartitionsRDD[148] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#578L, label#584, UDF(UDF(UDF(features#605)))[1] AS p1#1662]
+   +- InMemoryTableScan [features#605, id#578L, label#584]
+         +- InMemoryRelation [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, features#605], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#578L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=225]
+                           +- *(1) Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters:... MapPartitionsRDD[148] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
++- Project [id#578L, label#584, UDF(UDF(UDF(features#605)))[1] AS p1#2725]
+   +- InMemoryTableScan [features#605, id#578L, label#584]
+         +- InMemoryRelation [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, features#605], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#578L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=225]
+                           +- *(1) Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters:... MapPartitionsRDD[251] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#578L, label#584, UDF(UDF(UDF(features#605)))[1] AS p1#2725]
+   +- InMemoryTableScan [features#605, id#578L, label#584]
+         +- InMemoryRelation [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, features#605], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#578L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=225]
+                           +- *(1) Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters:... MapPartitionsRDD[251] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
++- Project [id#578L, label#584, UDF(UDF(UDF(features#605)))[1] AS p1#3788]
+   +- InMemoryTableScan [features#605, id#578L, label#584]
+         +- InMemoryRelation [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, features#605], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#578L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=225]
+                           +- *(1) Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters:... MapPartitionsRDD[354] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#578L, label#584, UDF(UDF(UDF(features#605)))[1] AS p1#3788]
+   +- InMemoryTableScan [features#605, id#578L, label#584]
+         +- InMemoryRelation [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, features#605], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#578L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#578L, 24), REPARTITION_BY_NUM, [plan_id=225]
+                           +- *(1) Project [id#578L, x1#579, x2#580, x3#581, x4#582, x5#583, label#584, UDF(struct(x1, x1#579, x2, x2#580, x3, x3#581, x4, x4#582, x5, x5#583)) AS features#605]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#578L,x1#579,x2#580,x3#581,x4#582,x5#583,label#584,split#586] Batched: true, DataFilters:... MapPartitionsRDD[354] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:29:50 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#4120]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=136]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[368] at first at /work/src/evaluate.py:29), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#4120]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=136]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[368] at first at /work/src/evaluate.py:29) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{
+  "cosine": 0.9999992652332069,
+  "coefficients": [
+    {
+      "feature": "x1",
+      "own_sgd": 7.384225796067893,
+      "spark_lr": 7.405052489599488,
+      "same_sign": true,
+      "abs_diff": 0.020826693531594387,
+      "rel_diff": 0.0028124977589079623
+    },
+    {
+      "feature": "x2",
+      "own_sgd": -5.006168818158815,
+      "spark_lr": -5.015620238199941,
+      "same_sign": true,
+      "abs_diff": 0.009451420041125758,
+      "rel_diff": 0.0018843970620307138
+    },
+    {
+      "feature": "x3",
+      "own_sgd": -8.546064887836032,
+      "spark_lr": -8.574721547197433,
+      "same_sign": true,
+      "abs_diff": 0.028656659361400827,
+      "rel_diff": 0.0033419929969349255
+    },
+    {
+      "feature": "x4",
+      "own_sgd": 1.5205237019378943,
+      "spark_lr": 1.5376444834553449,
+      "same_sign": true,
+      "abs_diff": 0.017120781517450556,
+      "rel_diff": 0.011134421318884643
+    },
+    {
+      "feature": "x5",
+      "own_sgd": 1.5260755511351405,
+      "spark_lr": 1.5365374646048675,
+      "same_sign": true,
+      "abs_diff": 0.010461913469727024,
+      "rel_diff": 0.006808759116340444
+    },
+    {
+      "feature": "intercept",
+      "own_sgd": 1.0197763584060666,
+      "spark_lr": 1.011428604687313,
+      "same_sign": true,
+      "abs_diff": 0.008347753718753514,
+      "rel_diff": 0.00825342854657967
+    }
+  ],
+  "test": {
+    "pr_auc": 0.9301363243291176,
+    "roc_auc": 0.9444466037900164,
+    "log_loss": 0.2987374407091372,
+    "threshold": 0.35,
+    "precision": 0.8023166934347242,
+    "recall": 0.9080652676501925,
+    "f1": 0.8519218976115582,
+    "accuracy": 0.8583051475142972,
+    "confusion": {
+      "tp": 611947,
+      "fp": 150778,
+      "fn": 61955,
+      "tn": 676666
+    }
+  }
+}

@@ -1,0 +1,8 @@
+spark-worker-1 /opt/spark/work/app-20261206143136-0005/0/stderr
+  Dropping block rdd_* from memory: 1409
+  Not enough space to cache rdd_*: 149
+  Persisting block rdd_* to disk instead: 147
+spark-worker-2 /opt/spark/work/app-20261206143136-0005/1/stderr
+  Dropping block rdd_* from memory: 1392
+  Not enough space to cache rdd_*: 152
+  Persisting block rdd_* to disk instead: 149

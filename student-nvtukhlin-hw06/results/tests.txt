@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /work
+collecting ... collected 8 items
+
+tests/test_logreg.py::test_sigmoid_large_arguments PASSED                [ 12%]
+tests/test_logreg.py::test_gradient_matches_finite_differences PASSED    [ 25%]
+tests/test_logreg.py::test_one_step_reduces_loss PASSED                  [ 37%]
+tests/test_logreg.py::test_merged_partition_sums_equal_batch PASSED      [ 50%]
+tests/test_logreg.py::test_split_and_init_reproducible PASSED            [ 62%]
+tests/test_logreg.py::test_splits_do_not_overlap PASSED                  [ 75%]
+tests/test_logreg.py::test_non_finite_parameters_stop_run PASSED         [ 87%]
+tests/test_logreg.py::test_binned_pr_auc_matches_spark PASSED            [100%]
+
+============================== 8 passed in 9.93s ===============================

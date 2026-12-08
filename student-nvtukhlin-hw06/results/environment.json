@@ -1,0 +1,44 @@
+{
+  "spark_version": "3.5.9",
+  "master": "spark://spark-master:7077",
+  "default_parallelism": 6,
+  "executor_memory": "1600m",
+  "executor_cores": "3",
+  "cores_max": "6",
+  "driver_memory": "1500m",
+  "shuffle_partitions": "24",
+  "executors": [
+    {
+      "id": "driver",
+      "host_port": "spark-client:33935",
+      "cores": 0,
+      "max_storage_memory_bytes": 754974720
+    },
+    {
+      "id": "1",
+      "host_port": "192.168.158.5:40855",
+      "cores": 3,
+      "max_storage_memory_bytes": 817889280
+    },
+    {
+      "id": "0",
+      "host_port": "192.168.158.4:41977",
+      "cores": 3,
+      "max_storage_memory_bytes": 817889280
+    }
+  ],
+  "workers": [
+    {
+      "host": "192.168.158.5",
+      "cores": 3,
+      "memory_mb": 2048,
+      "state": "ALIVE"
+    },
+    {
+      "host": "192.168.158.4",
+      "cores": 3,
+      "memory_mb": 2048,
+      "state": "ALIVE"
+    }
+  ]
+}

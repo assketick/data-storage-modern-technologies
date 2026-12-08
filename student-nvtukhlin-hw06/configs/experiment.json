@@ -1,0 +1,51 @@
+{
+  "schema_version": "hw06.v1",
+  "data": {
+    "rows": 10000000,
+    "generation_partitions": 200,
+    "features": ["x1", "x2", "x3", "x4", "x5"],
+    "hash_function": "xxhash64 (Spark, seed 42)",
+    "feature_salts": ["x1", "x2", "x3", "x4", "x5", "noise"],
+    "split_salt": "split",
+    "label_rule": "2*x1 - 1.3*x2 + sin(6*x3) + 0.8*x4*x5 + 0.4*(noise - 0.5) > 0.7",
+    "split_buckets": {"train": [0, 70], "valid": [70, 85], "test": [85, 100]},
+    "path": "/work/data/hw06",
+    "train_partitions": 24
+  },
+  "primary_metric": "pr_auc_on_valid",
+  "threshold_policy": "max F1 on valid over thresholds 0.05..0.95 step 0.05, fixed before the test is scored",
+  "timing_repeats": 3,
+  "sgd": {
+    "seed": 20261206,
+    "init_std": 0.01,
+    "standardize": true,
+    "mini_batch_fraction": 0.1,
+    "max_iter": 300,
+    "patience": 10,
+    "min_delta": 1e-5,
+    "pr_bins": 10000,
+    "learning_rates": [0.1, 1.0, 4.0],
+    "reg_params": [0.0001, 0.01]
+  },
+  "spark_lr": {
+    "max_iter": 100,
+    "tol": 1e-6,
+    "elastic_net": 0.0,
+    "standardization": true
+  },
+  "random_forest": {
+    "seed": 42,
+    "subsampling_rate": 0.8,
+    "bootstrap": true,
+    "tune_fraction": 0.2,
+    "tune_salt": "tune",
+    "budget_minutes": 60,
+    "max_memory_mb": 512,
+    "grid": {
+      "numTrees": [20, 50],
+      "maxDepth": [6, 10],
+      "maxBins": [16, 64],
+      "featureSubsetStrategy": ["sqrt", "all"]
+    }
+  }
+}

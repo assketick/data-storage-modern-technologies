@@ -1,0 +1,59 @@
+26/12/06 14:30:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=15]
+      +- Filter (pmod(xxhash64(id#0L, tune, 42), 100) < 20)
+         +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+            +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[9] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=15]
+      +- Filter (pmod(xxhash64(id#0L, tune, 42), 100) < 20)
+         +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+            +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[9] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
++- Sort [id#289L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=110]
+      +- Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+         +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#297), (split#297 = valid)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[27] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Sort [id#289L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=110]
+      +- Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+         +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#297), (split#297 = valid)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[27] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+tune rows=1400794 valid rows=1499922
+26/12/06 14:30:52 WARN DAGScheduler: Broadcasting large task binary with size 1141.9 KiB
+26/12/06 14:30:53 WARN DAGScheduler: Broadcasting large task binary with size 1174.6 KiB
+26/12/06 14:31:09 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+  total: 44.536850559
+  findBestSplits: 44.47794106
+  chooseSplits: 44.253239888
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#1583]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[150] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/06 14:31:12 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#1583]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[150] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:31:19 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:31:19 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:31:22 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:31:24 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:31:24 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+{'config_id': 'numTrees=50,maxDepth=10,maxBins=64,featureSubsetStrategy=all', 'numTrees': 50, 'maxDepth': 10, 'maxBins': 64, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 46.75, 'predict_valid_seconds': 7.52, 'valid_pr_auc': 0.9887851817510186, 'valid_roc_auc': 0.9904846844607517, 'valid_log_loss': 0.12821344949635047, 'total_nodes': 54854}

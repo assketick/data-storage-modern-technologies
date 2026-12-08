@@ -1,0 +1,63 @@
+{
+  "model": "spark_ml_random_forest",
+  "params": {
+    "numTrees": 50,
+    "maxDepth": 10,
+    "maxBins": 64,
+    "featureSubsetStrategy": "sqrt",
+    "subsamplingRate": 0.8,
+    "bootstrap": true,
+    "seed": 42
+  },
+  "selected_by": "max valid PR-AUC (rounded 1e-4) on models fitted on the tune sample, tie -> lower log loss, faster fit",
+  "num_trees": 50,
+  "tree_depth": {
+    "max": 10,
+    "min": 10
+  },
+  "total_num_nodes": 48018,
+  "feature_importances": {
+    "x1": 0.2873343108837224,
+    "x2": 0.14108370887757307,
+    "x3": 0.5374011729981146,
+    "x4": 0.01693027321724476,
+    "x5": 0.01725053402334511
+  },
+  "valid": {
+    "pr_auc": 0.9912423518072488,
+    "roc_auc": 0.992606041413497,
+    "log_loss": 0.12476207311960688,
+    "threshold": 0.45,
+    "precision": 0.9420289217153488,
+    "recall": 0.9539695676140695,
+    "f1": 0.9479616446810379,
+    "accuracy": 0.9530035561849216,
+    "confusion": {
+      "tp": 642053,
+      "fp": 39511,
+      "fn": 30980,
+      "tn": 787378
+    }
+  },
+  "test": {
+    "pr_auc": 0.9912113454013122,
+    "roc_auc": 0.9925648425580766,
+    "log_loss": 0.12496370488797555,
+    "threshold": 0.45,
+    "precision": 0.9421207073614878,
+    "recall": 0.9542707990182548,
+    "f1": 0.9481568306554761,
+    "accuracy": 0.9531586989274957,
+    "confusion": {
+      "tp": 643085,
+      "fp": 39508,
+      "fn": 30817,
+      "tn": 787936
+    }
+  },
+  "test_fingerprint": {
+    "rows": 1501346,
+    "id_hash_sum": "4831433118316256334782",
+    "positives": 673902
+  }
+}

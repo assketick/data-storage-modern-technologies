@@ -1,0 +1,403 @@
+{
+  "test_fingerprint": {
+    "rows": 1501346,
+    "id_hash_sum": "4831433118316256334782",
+    "positives": 673902
+  },
+  "data_profile": {
+    "schema_version": "hw06.v1",
+    "schema": "struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double,split_bucket:int,split:string>",
+    "path": "/work/data/hw06",
+    "generator": {
+      "rows": 10000000,
+      "hash_function": "xxhash64 (Spark, seed 42)",
+      "feature_salts": [
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "noise"
+      ],
+      "split_salt": "split",
+      "label_rule": "2*x1 - 1.3*x2 + sin(6*x3) + 0.8*x4*x5 + 0.4*(noise - 0.5) > 0.7",
+      "split_buckets": {
+        "train": [
+          0,
+          70
+        ],
+        "valid": [
+          70,
+          85
+        ],
+        "test": [
+          85,
+          100
+        ]
+      }
+    },
+    "features": [
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5"
+    ],
+    "generate_and_write_seconds": 12.97,
+    "splits": [
+      {
+        "split": "train",
+        "rows": 6998732,
+        "distinct_ids": 6998732,
+        "positive_share": 0.44873857150123764,
+        "min_bucket": 0,
+        "max_bucket": 69
+      },
+      {
+        "split": "valid",
+        "rows": 1499922,
+        "distinct_ids": 1499922,
+        "positive_share": 0.44871199969065056,
+        "min_bucket": 70,
+        "max_bucket": 84
+      },
+      {
+        "split": "test",
+        "rows": 1501346,
+        "distinct_ids": 1501346,
+        "positive_share": 0.44886521827746567,
+        "min_bucket": 85,
+        "max_bucket": 99
+      }
+    ],
+    "total_rows": 10000000,
+    "total_distinct_ids": 10000000,
+    "ids_in_more_than_one_split": 0,
+    "null_splits": 0
+  },
+  "environment": {
+    "spark_version": "3.5.9",
+    "master": "spark://spark-master:7077",
+    "default_parallelism": 6,
+    "executor_memory": "1600m",
+    "executor_cores": "3",
+    "cores_max": "6",
+    "driver_memory": "1500m",
+    "shuffle_partitions": "24",
+    "executors": [
+      {
+        "id": "driver",
+        "host_port": "spark-client:33935",
+        "cores": 0,
+        "max_storage_memory_bytes": 754974720
+      },
+      {
+        "id": "1",
+        "host_port": "192.168.158.5:40855",
+        "cores": 3,
+        "max_storage_memory_bytes": 817889280
+      },
+      {
+        "id": "0",
+        "host_port": "192.168.158.4:41977",
+        "cores": 3,
+        "max_storage_memory_bytes": 817889280
+      }
+    ],
+    "workers": [
+      {
+        "host": "192.168.158.5",
+        "cores": 3,
+        "memory_mb": 2048,
+        "state": "ALIVE"
+      },
+      {
+        "host": "192.168.158.4",
+        "cores": 3,
+        "memory_mb": 2048,
+        "state": "ALIVE"
+      }
+    ]
+  },
+  "models": {
+    "sgd": {
+      "model": "own_distributed_sgd",
+      "params": {
+        "learning_rate": 4.0,
+        "reg_param": 0.0001,
+        "mini_batch_fraction": 0.1,
+        "best_iteration": 61,
+        "patience": 10,
+        "max_iter": 300
+      },
+      "stop_reason": "early_stopping",
+      "selected_by": "max best_validation_pr_auc (rounded 1e-4), tie -> lower validation_loss",
+      "coefficients": {
+        "x1": 7.384225796067893,
+        "x2": -5.006168818158815,
+        "x3": -8.546064887836032,
+        "x4": 1.5205237019378943,
+        "x5": 1.5260755511351405
+      },
+      "intercept": 1.0197763584060666,
+      "standardized_coefficients": {
+        "x1": 2.1318405064273147,
+        "x2": -1.4451851295099731,
+        "x3": -2.466943563814787,
+        "x4": 0.4389032579936602,
+        "x5": 0.44052951993476624
+      },
+      "standardized_intercept": -0.5388740553837641,
+      "feature_mean": {
+        "x1": 0.5001996752543166,
+        "x2": 0.5001087036997534,
+        "x3": 0.49984647442493696,
+        "x4": 0.4999040411680292,
+        "x5": 0.4999721669726728
+      },
+      "feature_std": {
+        "x1": 0.2887019662321975,
+        "x2": 0.2886808619533306,
+        "x3": 0.2886642678463734,
+        "x4": 0.2886526908027029,
+        "x5": 0.2886682245889381
+      },
+      "valid": {
+        "pr_auc": 0.9302108913035375,
+        "roc_auc": 0.944485894882953,
+        "log_loss": 0.29861083135554173,
+        "threshold": 0.35,
+        "precision": 0.802137865990511,
+        "recall": 0.9085869489311816,
+        "f1": 0.8520505342828598,
+        "accuracy": 0.8584166376651586,
+        "confusion": {
+          "tp": 611509,
+          "fp": 150840,
+          "fn": 61524,
+          "tn": 676049
+        }
+      },
+      "test": {
+        "pr_auc": 0.9301411245011821,
+        "roc_auc": 0.9444446048531726,
+        "log_loss": 0.2987449023258706,
+        "threshold": 0.35,
+        "precision": 0.8020174016945755,
+        "recall": 0.908362046707088,
+        "f1": 0.8518836790032571,
+        "accuracy": 0.8582158942708743,
+        "confusion": {
+          "tp": 612147,
+          "fp": 151112,
+          "fn": 61755,
+          "tn": 676332
+        }
+      },
+      "test_fingerprint": {
+        "rows": 1501346,
+        "id_hash_sum": "4831433118316256334782",
+        "positives": 673902
+      },
+      "timing": {
+        "fit": {
+          "repeats": 3,
+          "raw_seconds": [
+            48.3329,
+            49.009,
+            48.847
+          ],
+          "median_seconds": 48.847
+        },
+        "predict": {
+          "repeats": 3,
+          "raw_seconds": [
+            0.617,
+            0.3831,
+            0.2222
+          ],
+          "median_seconds": 0.3831
+        },
+        "tune": {
+          "runs": 6,
+          "total_seconds": 708.0599
+        }
+      }
+    },
+    "spark_lr": {
+      "model": "spark_ml_logistic_regression",
+      "params": {
+        "regParam": 0.0001,
+        "elasticNetParam": 0.0,
+        "maxIter": 100,
+        "tol": 1e-06,
+        "standardization": true,
+        "iterations": 11
+      },
+      "coefficients": {
+        "x1": 7.405052489599488,
+        "x2": -5.015620238199941,
+        "x3": -8.574721547197433,
+        "x4": 1.5376444834553449,
+        "x5": 1.5365374646048675
+      },
+      "intercept": 1.011428604687313,
+      "objective_history_tail": [
+        0.2994735861818069,
+        0.2994729783141535,
+        0.29947297012921137,
+        0.29947296998123096,
+        0.2994729699596353
+      ],
+      "coefficient_cosine_with_own_sgd": 0.9999992652332069,
+      "valid": {
+        "pr_auc": 0.9302071080904348,
+        "roc_auc": 0.9444876955128421,
+        "log_loss": 0.2986049192576298,
+        "threshold": 0.35,
+        "precision": 0.8024362870250651,
+        "recall": 0.908288300870834,
+        "f1": 0.8520874684984054,
+        "accuracy": 0.8585046422413966,
+        "confusion": {
+          "tp": 611308,
+          "fp": 150507,
+          "fn": 61725,
+          "tn": 676382
+        }
+      },
+      "test": {
+        "pr_auc": 0.9301363243291176,
+        "roc_auc": 0.9444466037900164,
+        "log_loss": 0.2987374407091372,
+        "threshold": 0.35,
+        "precision": 0.8023166934347242,
+        "recall": 0.9080652676501925,
+        "f1": 0.8519218976115582,
+        "accuracy": 0.8583051475142972,
+        "confusion": {
+          "tp": 611947,
+          "fp": 150778,
+          "fn": 61955,
+          "tn": 676666
+        }
+      },
+      "test_fingerprint": {
+        "rows": 1501346,
+        "id_hash_sum": "4831433118316256334782",
+        "positives": 673902
+      },
+      "timing": {
+        "fit": {
+          "repeats": 3,
+          "raw_seconds": [
+            8.6732,
+            3.9198,
+            4.4509
+          ],
+          "median_seconds": 4.4509
+        },
+        "predict": {
+          "repeats": 3,
+          "raw_seconds": [
+            1.9521,
+            0.5167,
+            0.6789
+          ],
+          "median_seconds": 0.6789
+        },
+        "tune": {
+          "runs": 1,
+          "total_seconds": 0.0
+        }
+      }
+    },
+    "rf": {
+      "model": "spark_ml_random_forest",
+      "params": {
+        "numTrees": 50,
+        "maxDepth": 10,
+        "maxBins": 64,
+        "featureSubsetStrategy": "sqrt",
+        "subsamplingRate": 0.8,
+        "bootstrap": true,
+        "seed": 42
+      },
+      "selected_by": "max valid PR-AUC (rounded 1e-4) on models fitted on the tune sample, tie -> lower log loss, faster fit",
+      "num_trees": 50,
+      "tree_depth": {
+        "max": 10,
+        "min": 10
+      },
+      "total_num_nodes": 48018,
+      "feature_importances": {
+        "x1": 0.2873343108837224,
+        "x2": 0.14108370887757307,
+        "x3": 0.5374011729981146,
+        "x4": 0.01693027321724476,
+        "x5": 0.01725053402334511
+      },
+      "valid": {
+        "pr_auc": 0.9912423518072488,
+        "roc_auc": 0.992606041413497,
+        "log_loss": 0.12476207311960688,
+        "threshold": 0.45,
+        "precision": 0.9420289217153488,
+        "recall": 0.9539695676140695,
+        "f1": 0.9479616446810379,
+        "accuracy": 0.9530035561849216,
+        "confusion": {
+          "tp": 642053,
+          "fp": 39511,
+          "fn": 30980,
+          "tn": 787378
+        }
+      },
+      "test": {
+        "pr_auc": 0.9912113454013122,
+        "roc_auc": 0.9925648425580766,
+        "log_loss": 0.12496370488797555,
+        "threshold": 0.45,
+        "precision": 0.9421207073614878,
+        "recall": 0.9542707990182548,
+        "f1": 0.9481568306554761,
+        "accuracy": 0.9531586989274957,
+        "confusion": {
+          "tp": 643085,
+          "fp": 39508,
+          "fn": 30817,
+          "tn": 787936
+        }
+      },
+      "test_fingerprint": {
+        "rows": 1501346,
+        "id_hash_sum": "4831433118316256334782",
+        "positives": 673902
+      },
+      "timing": {
+        "fit": {
+          "repeats": 3,
+          "raw_seconds": [
+            218.8027,
+            200.877,
+            221.8208
+          ],
+          "median_seconds": 218.8027
+        },
+        "predict": {
+          "repeats": 3,
+          "raw_seconds": [
+            4.0577,
+            4.7045,
+            5.9599
+          ],
+          "median_seconds": 4.7045
+        },
+        "tune": {
+          "runs": 16,
+          "total_seconds": 240.5949
+        }
+      }
+    }
+  }
+}

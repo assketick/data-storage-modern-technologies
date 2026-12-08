@@ -1,0 +1,660 @@
+26/12/06 14:31:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=15]
+      +- Filter (pmod(xxhash64(id#0L, tune, 42), 100) < 20)
+         +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+            +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[9] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=15]
+      +- Filter (pmod(xxhash64(id#0L, tune, 42), 100) < 20)
+         +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+            +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[9] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
++- Sort [id#289L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=110]
+      +- Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+         +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#297), (split#297 = valid)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[27] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Sort [id#289L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=110]
+      +- Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+         +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#297), (split#297 = valid)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[27] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+tune rows=1400794 valid rows=1499922
+  total: 4.787010747
+  findBestSplits: 4.770951297
+  chooseSplits: 4.722434897
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#1583]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[126] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#1583]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[126] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=20,maxDepth=6,maxBins=16,featureSubsetStrategy=sqrt', 'numTrees': 20, 'maxDepth': 6, 'maxBins': 16, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 6.76, 'predict_valid_seconds': 1.7, 'valid_pr_auc': 0.972963767593498, 'valid_roc_auc': 0.976405262878224, 'valid_log_loss': 0.2149283122487493, 'total_nodes': 1400}
+  total: 3.689285755
+  findBestSplits: 3.68403908
+  chooseSplits: 3.661143248
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#3186]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[283] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#3186]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[283] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=20,maxDepth=6,maxBins=16,featureSubsetStrategy=all', 'numTrees': 20, 'maxDepth': 6, 'maxBins': 16, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 4.2, 'predict_valid_seconds': 0.67, 'valid_pr_auc': 0.9589560243520009, 'valid_roc_auc': 0.9653696798591926, 'valid_log_loss': 0.23139690380392833, 'total_nodes': 1478}
+  total: 4.002469509
+  findBestSplits: 3.998670704
+  chooseSplits: 3.976687229
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#4789]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[438] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#4789]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[438] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=20,maxDepth=6,maxBins=64,featureSubsetStrategy=sqrt', 'numTrees': 20, 'maxDepth': 6, 'maxBins': 64, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 4.42, 'predict_valid_seconds': 0.63, 'valid_pr_auc': 0.9762665807464588, 'valid_roc_auc': 0.9790048375210912, 'valid_log_loss': 0.2068779824415213, 'total_nodes': 1418}
+  total: 3.603563284
+  findBestSplits: 3.599866815
+  chooseSplits: 3.575595616
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#6392]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[595] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#6392]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[595] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=20,maxDepth=6,maxBins=64,featureSubsetStrategy=all', 'numTrees': 20, 'maxDepth': 6, 'maxBins': 64, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 3.98, 'predict_valid_seconds': 0.59, 'valid_pr_auc': 0.9621847259566829, 'valid_roc_auc': 0.9692187331711952, 'valid_log_loss': 0.22077663804016656, 'total_nodes': 1572}
+  total: 7.772766268
+  findBestSplits: 7.744813508
+  chooseSplits: 7.690232875
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#7995]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[774] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/06 14:32:21 WARN DAGScheduler: Broadcasting large task binary with size 1338.4 KiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#7995]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[774] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:32:22 WARN DAGScheduler: Broadcasting large task binary with size 1342.6 KiB
+26/12/06 14:32:22 WARN DAGScheduler: Broadcasting large task binary with size 1348.0 KiB
+26/12/06 14:32:22 WARN DAGScheduler: Broadcasting large task binary with size 1348.0 KiB
+26/12/06 14:32:23 WARN DAGScheduler: Broadcasting large task binary with size 1348.4 KiB
+26/12/06 14:32:23 WARN DAGScheduler: Broadcasting large task binary with size 1350.5 KiB
+{'config_id': 'numTrees=20,maxDepth=10,maxBins=16,featureSubsetStrategy=sqrt', 'numTrees': 20, 'maxDepth': 10, 'maxBins': 16, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 8.15, 'predict_valid_seconds': 1.04, 'valid_pr_auc': 0.9884403840357974, 'valid_roc_auc': 0.9902482569638706, 'valid_log_loss': 0.13531098465647914, 'total_nodes': 17374}
+  total: 10.687834647
+  findBestSplits: 10.663549022
+  chooseSplits: 10.595888512
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#9598]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[955] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/06 14:32:34 WARN DAGScheduler: Broadcasting large task binary with size 1360.3 KiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#9598]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters:... MapPartitionsRDD[955] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:32:35 WARN DAGScheduler: Broadcasting large task binary with size 1364.5 KiB
+26/12/06 14:32:35 WARN DAGScheduler: Broadcasting large task binary with size 1369.9 KiB
+26/12/06 14:32:36 WARN DAGScheduler: Broadcasting large task binary with size 1369.9 KiB
+26/12/06 14:32:36 WARN DAGScheduler: Broadcasting large task binary with size 1370.3 KiB
+26/12/06 14:32:36 WARN DAGScheduler: Broadcasting large task binary with size 1372.4 KiB
+{'config_id': 'numTrees=20,maxDepth=10,maxBins=16,featureSubsetStrategy=all', 'numTrees': 20, 'maxDepth': 10, 'maxBins': 16, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 11.08, 'predict_valid_seconds': 1.0, 'valid_pr_auc': 0.9853071506717684, 'valid_roc_auc': 0.9876838061100939, 'valid_log_loss': 0.14154325444260507, 'total_nodes': 17920}
+  total: 9.957352188
+  findBestSplits: 9.928409112
+  chooseSplits: 9.877196511
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#11201]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1136] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/06 14:32:47 WARN DAGScheduler: Broadcasting large task binary with size 1646.1 KiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#11201]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1136] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:32:48 WARN DAGScheduler: Broadcasting large task binary with size 1650.3 KiB
+26/12/06 14:32:48 WARN DAGScheduler: Broadcasting large task binary with size 1655.7 KiB
+26/12/06 14:32:49 WARN DAGScheduler: Broadcasting large task binary with size 1655.7 KiB
+26/12/06 14:32:50 WARN DAGScheduler: Broadcasting large task binary with size 1656.1 KiB
+26/12/06 14:32:50 WARN DAGScheduler: Broadcasting large task binary with size 1658.2 KiB
+{'config_id': 'numTrees=20,maxDepth=10,maxBins=64,featureSubsetStrategy=sqrt', 'numTrees': 20, 'maxDepth': 10, 'maxBins': 64, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 10.4, 'predict_valid_seconds': 1.23, 'valid_pr_auc': 0.9911858750052802, 'valid_roc_auc': 0.9925665314446137, 'valid_log_loss': 0.12381232858074905, 'total_nodes': 21304}
+  total: 11.030658013
+  findBestSplits: 11.015737785
+  chooseSplits: 10.92668088
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#12804]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1317] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/06 14:33:02 WARN DAGScheduler: Broadcasting large task binary with size 1678.7 KiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#12804]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1317] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:33:03 WARN DAGScheduler: Broadcasting large task binary with size 1682.8 KiB
+26/12/06 14:33:03 WARN DAGScheduler: Broadcasting large task binary with size 1688.3 KiB
+26/12/06 14:33:04 WARN DAGScheduler: Broadcasting large task binary with size 1688.3 KiB
+26/12/06 14:33:04 WARN DAGScheduler: Broadcasting large task binary with size 1688.6 KiB
+26/12/06 14:33:05 WARN DAGScheduler: Broadcasting large task binary with size 1690.7 KiB
+{'config_id': 'numTrees=20,maxDepth=10,maxBins=64,featureSubsetStrategy=all', 'numTrees': 20, 'maxDepth': 10, 'maxBins': 64, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 11.63, 'predict_valid_seconds': 1.82, 'valid_pr_auc': 0.9886833270124981, 'valid_roc_auc': 0.9902963457929037, 'valid_log_loss': 0.12895363690391298, 'total_nodes': 21986}
+  total: 8.262797409
+  findBestSplits: 8.259140716
+  chooseSplits: 8.233299579
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#14407]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1474] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#14407]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1474] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=50,maxDepth=6,maxBins=16,featureSubsetStrategy=sqrt', 'numTrees': 50, 'maxDepth': 6, 'maxBins': 16, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 8.67, 'predict_valid_seconds': 1.37, 'valid_pr_auc': 0.9749021951972796, 'valid_roc_auc': 0.9778685741509533, 'valid_log_loss': 0.2110387500344138, 'total_nodes': 3462}
+  total: 7.383417172
+  findBestSplits: 7.377209964
+  chooseSplits: 7.355544269
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#16010]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1631] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#16010]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1631] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=50,maxDepth=6,maxBins=16,featureSubsetStrategy=all', 'numTrees': 50, 'maxDepth': 6, 'maxBins': 16, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 7.77, 'predict_valid_seconds': 1.13, 'valid_pr_auc': 0.9603161476301864, 'valid_roc_auc': 0.9666524021805663, 'valid_log_loss': 0.2291709446581987, 'total_nodes': 3720}
+  total: 8.363922356
+  findBestSplits: 8.360885419
+  chooseSplits: 8.338381555
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#17613]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1786] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#17613]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1786] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=50,maxDepth=6,maxBins=64,featureSubsetStrategy=sqrt', 'numTrees': 50, 'maxDepth': 6, 'maxBins': 64, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 8.71, 'predict_valid_seconds': 1.26, 'valid_pr_auc': 0.9769031143797491, 'valid_roc_auc': 0.9793802997744097, 'valid_log_loss': 0.20723761813817712, 'total_nodes': 3426}
+  total: 9.109345126
+  findBestSplits: 9.106052271
+  chooseSplits: 9.083911575
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#19216]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1943] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#19216]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[1943] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+{'config_id': 'numTrees=50,maxDepth=6,maxBins=64,featureSubsetStrategy=all', 'numTrees': 50, 'maxDepth': 6, 'maxBins': 64, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 9.41, 'predict_valid_seconds': 1.14, 'valid_pr_auc': 0.9618339034409897, 'valid_roc_auc': 0.969491533176034, 'valid_log_loss': 0.22039809207827785, 'total_nodes': 3928}
+26/12/06 14:34:04 WARN DAGScheduler: Broadcasting large task binary with size 1115.3 KiB
+26/12/06 14:34:04 WARN DAGScheduler: Broadcasting large task binary with size 1636.8 KiB
+26/12/06 14:34:09 WARN DAGScheduler: Broadcasting large task binary with size 2.1 MiB
+  total: 21.949581964
+  findBestSplits: 21.91382484
+  chooseSplits: 21.818588267
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#20819]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2122] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/06 14:34:10 WARN DAGScheduler: Broadcasting large task binary with size 3.1 MiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#20819]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2122] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:34:13 WARN DAGScheduler: Broadcasting large task binary with size 3.1 MiB
+26/12/06 14:34:13 WARN DAGScheduler: Broadcasting large task binary with size 3.1 MiB
+26/12/06 14:34:14 WARN DAGScheduler: Broadcasting large task binary with size 3.1 MiB
+26/12/06 14:34:15 WARN DAGScheduler: Broadcasting large task binary with size 3.1 MiB
+26/12/06 14:34:15 WARN DAGScheduler: Broadcasting large task binary with size 3.1 MiB
+{'config_id': 'numTrees=50,maxDepth=10,maxBins=16,featureSubsetStrategy=sqrt', 'numTrees': 50, 'maxDepth': 10, 'maxBins': 16, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 22.41, 'predict_valid_seconds': 2.71, 'valid_pr_auc': 0.9887241742435361, 'valid_roc_auc': 0.9905246916727131, 'valid_log_loss': 0.13397049097725816, 'total_nodes': 43600}
+26/12/06 14:34:32 WARN DAGScheduler: Broadcasting large task binary with size 1125.1 KiB
+26/12/06 14:34:33 WARN DAGScheduler: Broadcasting large task binary with size 1076.0 KiB
+26/12/06 14:34:38 WARN DAGScheduler: Broadcasting large task binary with size 2.1 MiB
+  total: 23.512671048
+  findBestSplits: 23.488645178
+  chooseSplits: 23.365223466
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#22422]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2303] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/06 14:34:39 WARN DAGScheduler: Broadcasting large task binary with size 3.2 MiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#22422]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2303] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:34:41 WARN DAGScheduler: Broadcasting large task binary with size 3.2 MiB
+26/12/06 14:34:41 WARN DAGScheduler: Broadcasting large task binary with size 3.2 MiB
+26/12/06 14:34:42 WARN DAGScheduler: Broadcasting large task binary with size 3.2 MiB
+26/12/06 14:34:43 WARN DAGScheduler: Broadcasting large task binary with size 3.2 MiB
+26/12/06 14:34:43 WARN DAGScheduler: Broadcasting large task binary with size 3.2 MiB
+{'config_id': 'numTrees=50,maxDepth=10,maxBins=16,featureSubsetStrategy=all', 'numTrees': 50, 'maxDepth': 10, 'maxBins': 16, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 24.05, 'predict_valid_seconds': 2.52, 'valid_pr_auc': 0.9854839152952238, 'valid_roc_auc': 0.9879106238623916, 'valid_log_loss': 0.14033748371290325, 'total_nodes': 44954}
+26/12/06 14:35:06 WARN DAGScheduler: Broadcasting large task binary with size 1139.6 KiB
+26/12/06 14:35:07 WARN DAGScheduler: Broadcasting large task binary with size 1782.9 KiB
+26/12/06 14:35:16 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+  total: 34.154407265
+  findBestSplits: 34.113156486
+  chooseSplits: 33.97880984
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#24025]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2484] at count at <unknown>:0), which has no missing parents
+26/12/06 14:35:18 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#24025]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2484] at count at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:35:21 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+26/12/06 14:35:22 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+26/12/06 14:35:23 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+26/12/06 14:35:25 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+26/12/06 14:35:25 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+{'config_id': 'numTrees=50,maxDepth=10,maxBins=64,featureSubsetStrategy=sqrt', 'numTrees': 50, 'maxDepth': 10, 'maxBins': 64, 'featureSubsetStrategy': 'sqrt', 'subsamplingRate': 0.8, 'fit_seconds': 34.83, 'predict_valid_seconds': 3.65, 'valid_pr_auc': 0.9915139180256164, 'valid_roc_auc': 0.9928554546691191, 'valid_log_loss': 0.12319709688667062, 'total_nodes': 52874}
+26/12/06 14:35:51 WARN DAGScheduler: Broadcasting large task binary with size 1141.9 KiB
+26/12/06 14:35:52 WARN DAGScheduler: Broadcasting large task binary with size 1174.6 KiB
+26/12/06 14:36:01 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+  total: 36.936481601
+  findBestSplits: 36.909361256
+  chooseSplits: 36.782237594
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#25628]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2665] at count at <unknown>:0), which has no missing parents
+26/12/06 14:36:03 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#25628]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[2665] at count at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:36:07 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:36:07 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:36:08 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:36:09 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+26/12/06 14:36:09 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+{'config_id': 'numTrees=50,maxDepth=10,maxBins=64,featureSubsetStrategy=all', 'numTrees': 50, 'maxDepth': 10, 'maxBins': 64, 'featureSubsetStrategy': 'all', 'subsamplingRate': 0.8, 'fit_seconds': 37.65, 'predict_valid_seconds': 4.04, 'valid_pr_auc': 0.9887853725512452, 'valid_roc_auc': 0.9904863992542068, 'valid_log_loss': 0.1282134494963505, 'total_nodes': 54854}
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=5239]
+      +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+         +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[2739] at count at <unknown>:0), which has no missing parents
++- Sort [id#0L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#0L, 24), REPARTITION_BY_NUM, [plan_id=5239]
+      +- Project [id#0L, x1#1, x2#2, x3#3, x4#4, x5#5, label#6, UDF(struct(x1, x1#1, x2, x2#2, x3, x3#3, x4, x4#4, x5, x5#5)) AS features#27]
+         +- FileScan parquet [id#0L,x1#1,x2#2,x3#3,x4#4,x5#5,label#6,split#8] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#8), (split#8 = train)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[2739] at count at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
++- Sort [id#26485L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5328]
+      +- Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+         +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#26488,x4#26489,x5#26490,label#26491,split#26493] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#26493), (split#26493 = test)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[2757] at count at <unknown>:0), which has no missing parents
++- Sort [id#26485L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5328]
+      +- Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+         +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#26488,x4#26489,x5#26490,label#26491,split#26493] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/hw06], PartitionFilters: [isnotnull(split#26493), (split#26493 = test)], PushedFilters: [], ReadSchema: struct<id:bigint,x1:double,x2:double,x3:double,x4:double,x5:double,label:double>
+ MapPartitionsRDD[2757] at count at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:39:09 WARN DAGScheduler: Broadcasting large task binary with size 1144.6 KiB
+26/12/06 14:39:10 WARN DAGScheduler: Broadcasting large task binary with size 1797.8 KiB
+26/12/06 14:39:51 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+  total: 217.322380389
+  findBestSplits: 217.256036269
+  chooseSplits: 216.988559493
++- Project [id#26485L, label#26491, UDF(UDF(UDF(features#26512)))[1] AS p1#27773]
+   +- InMemoryTableScan [features#26512, id#26485L, label#26491]
+         +- InMemoryRelation [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, features#26512], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#26485L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5364]
+                           +- *(1) Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#... MapPartitionsRDD[2880] at count at <unknown>:0), which has no missing parents
+26/12/06 14:39:53 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
++- Project [id#26485L, label#26491, UDF(UDF(UDF(features#26512)))[1] AS p1#27773]
+   +- InMemoryTableScan [features#26512, id#26485L, label#26491]
+         +- InMemoryRelation [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, features#26512], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#26485L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5364]
+                           +- *(1) Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#... MapPartitionsRDD[2880] at count at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:39:57 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:42:37 WARN DAGScheduler: Broadcasting large task binary with size 1144.6 KiB
+26/12/06 14:42:38 WARN DAGScheduler: Broadcasting large task binary with size 1797.8 KiB
+26/12/06 14:43:16 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+  total: 198.805270119
+  findBestSplits: 198.748429102
+  chooseSplits: 198.446012732
++- Project [id#26485L, label#26491, UDF(UDF(UDF(features#26512)))[1] AS p1#29046]
+   +- InMemoryTableScan [features#26512, id#26485L, label#26491]
+         +- InMemoryRelation [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, features#26512], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#26485L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5364]
+                           +- *(1) Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#... MapPartitionsRDD[3003] at count at <unknown>:0), which has no missing parents
+26/12/06 14:43:18 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
++- Project [id#26485L, label#26491, UDF(UDF(UDF(features#26512)))[1] AS p1#29046]
+   +- InMemoryTableScan [features#26512, id#26485L, label#26491]
+         +- InMemoryRelation [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, features#26512], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#26485L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5364]
+                           +- *(1) Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#... MapPartitionsRDD[3003] at count at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:43:23 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:46:17 WARN DAGScheduler: Broadcasting large task binary with size 1144.6 KiB
+26/12/06 14:46:18 WARN DAGScheduler: Broadcasting large task binary with size 1797.8 KiB
+26/12/06 14:47:02 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+  total: 219.296854103
+  findBestSplits: 219.24666778
+  chooseSplits: 218.981473861
++- Project [id#26485L, label#26491, UDF(UDF(UDF(features#26512)))[1] AS p1#30319]
+   +- InMemoryTableScan [features#26512, id#26485L, label#26491]
+         +- InMemoryRelation [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, features#26512], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#26485L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5364]
+                           +- *(1) Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#... MapPartitionsRDD[3126] at count at <unknown>:0), which has no missing parents
+26/12/06 14:47:05 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
++- Project [id#26485L, label#26491, UDF(UDF(UDF(features#26512)))[1] AS p1#30319]
+   +- InMemoryTableScan [features#26512, id#26485L, label#26491]
+         +- InMemoryRelation [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, features#26512], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#26485L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#26485L, 24), REPARTITION_BY_NUM, [plan_id=5364]
+                           +- *(1) Project [id#26485L, x1#26486, x2#26487, x3#26488, x4#26489, x5#26490, label#26491, UDF(struct(x1, x1#26486, x2, x2#26487, x3, x3#26488, x4, x4#26489, x5, x5#26490)) AS features#26512]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#26485L,x1#26486,x2#26487,x3#... MapPartitionsRDD[3126] at count at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:47:10 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:11 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#30651]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[3140] at first at /work/src/evaluate.py:29), which has no missing parents
+26/12/06 14:47:11 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
++- Project [id#289L, label#295, UDF(UDF(UDF(features#316)))[1] AS p1#30651]
+   +- InMemoryTableScan [features#316, id#289L, label#295]
+         +- InMemoryRelation [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, features#316], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- AdaptiveSparkPlan isFinalPlan=true
+                  +- == Final Plan ==
+                     *(2) Sort [id#289L ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(id#289L, 24), REPARTITION_BY_NUM, [plan_id=146]
+                           +- *(1) Project [id#289L, x1#290, x2#291, x3#292, x4#293, x5#294, label#295, UDF(struct(x1, x1#290, x2, x2#291, x3, x3#292, x4, x4#293, x5, x5#294)) AS features#316]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [id#289L,x1#290,x2#291,x3#292,x4#293,x5#294,label#295,split#297] Batched: true, DataFilters... MapPartitionsRDD[3140] at first at /work/src/evaluate.py:29) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/06 14:47:15 WARN DAGScheduler: Broadcasting large task binary with size 3.6 MiB
+26/12/06 14:47:16 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:17 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:18 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:19 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:19 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:20 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:22 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:22 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/06 14:47:22 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+{
+  "pr_auc": 0.9912113454013122,
+  "roc_auc": 0.9925648425580766,
+  "log_loss": 0.12496370488797555,
+  "threshold": 0.45,
+  "precision": 0.9421207073614878,
+  "recall": 0.9542707990182548,
+  "f1": 0.9481568306554761,
+  "accuracy": 0.9531586989274957,
+  "confusion": {
+    "tp": 643085,
+    "fp": 39508,
+    "fn": 30817,
+    "tn": 787936
+  }
+}

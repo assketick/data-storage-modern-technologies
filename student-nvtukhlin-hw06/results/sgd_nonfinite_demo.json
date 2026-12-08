@@ -1,0 +1,35 @@
+{
+  "learning_rate": 1e+308,
+  "reg_param": 0.0,
+  "stop_reason": "non_finite",
+  "diagnostics": {
+    "iteration": 1,
+    "learning_rate": 1e+308,
+    "reg_param": 0.0,
+    "non_finite_values": {
+      "train_loss": "inf",
+      "validation_loss": "inf"
+    },
+    "w": [
+      "1.9717870381831857e+307",
+      "-1.3429314946521926e+307",
+      "-2.2110623415499203e+307",
+      "4.0806038583824873e+306",
+      "4.043769735366124e+306"
+    ],
+    "b": "-5.029436438096128e+306",
+    "non_finite_w_indices": []
+  },
+  "history": [
+    {
+      "iteration": 0,
+      "train_loss": 0.6980348160687854,
+      "validation_loss": 0.698048216640207,
+      "pr_auc": 0.2920359748593048,
+      "elapsed_seconds": 1.431,
+      "train_objective": 0.6980348160687854,
+      "grad_norm": 0.3719157430498771,
+      "mini_batch_rows": 699655
+    }
+  ]
+}
