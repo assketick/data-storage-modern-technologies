@@ -1,0 +1,84 @@
+{
+  "als_fixed": {
+    "implicitPrefs": false,
+    "nonnegative": false,
+    "seed": 42,
+    "coldStartStrategy": "drop",
+    "checkpointInterval": 10,
+    "candidates_n": 200
+  },
+  "stage_a": [
+    {
+      "stage": "A",
+      "rank": 32,
+      "regParam": 0.05,
+      "maxIter": 10,
+      "run_id": "rank32_reg0.05_iter10"
+    },
+    {
+      "stage": "A",
+      "rank": 32,
+      "regParam": 0.1,
+      "maxIter": 10,
+      "run_id": "rank32_reg0.1_iter10"
+    },
+    {
+      "stage": "A",
+      "rank": 64,
+      "regParam": 0.05,
+      "maxIter": 10,
+      "run_id": "rank64_reg0.05_iter10"
+    },
+    {
+      "stage": "A",
+      "rank": 64,
+      "regParam": 0.1,
+      "maxIter": 10,
+      "run_id": "rank64_reg0.1_iter10"
+    },
+    {
+      "stage": "A",
+      "rank": 128,
+      "regParam": 0.05,
+      "maxIter": 10,
+      "run_id": "rank128_reg0.05_iter10"
+    },
+    {
+      "stage": "A",
+      "rank": 128,
+      "regParam": 0.1,
+      "maxIter": 10,
+      "run_id": "rank128_reg0.1_iter10"
+    }
+  ],
+  "stage_b_rule": {
+    "top_combinations": 2,
+    "maxIter": [
+      20
+    ],
+    "rule": "two best (rank, regParam) pairs of stage A by valid P@10"
+  },
+  "selection": {
+    "metric": "valid P@10 of ALS without fallback",
+    "tie_tolerance": 0.001,
+    "tie_break": "within tie_tolerance of the best P@10: higher list coverage, then lower fit_seconds"
+  },
+  "eval": "valid; seen = train; U = users with >= 1 valid row",
+  "planned_at": "2026-12-18T17:00:24Z",
+  "stage_b": [
+    {
+      "stage": "B",
+      "rank": 128,
+      "regParam": 0.05,
+      "maxIter": 20,
+      "run_id": "rank128_reg0.05_iter20"
+    },
+    {
+      "stage": "B",
+      "rank": 64,
+      "regParam": 0.05,
+      "maxIter": 20,
+      "run_id": "rank64_reg0.05_iter20"
+    }
+  ]
+}

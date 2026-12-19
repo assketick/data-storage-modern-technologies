@@ -1,0 +1,36 @@
+{
+  "run_id": "rank128_reg0.05_iter20",
+  "params": {
+    "rank": 128,
+    "regParam": 0.05,
+    "maxIter": 20,
+    "seed": 42,
+    "implicitPrefs": false
+  },
+  "rule": {
+    "metric": "valid P@10 of ALS without fallback",
+    "tie_tolerance": 0.001,
+    "tie_break": "within tie_tolerance of the best P@10: higher list coverage, then lower fit_seconds"
+  },
+  "best_valid_p_at_10": 0.015046969882954465,
+  "candidates_within_tolerance": [
+    {
+      "run_id": "rank128_reg0.05_iter20",
+      "p_at_10": "0.015046969882954465",
+      "list_coverage": "1.0",
+      "fit_seconds": "2157.34",
+      "rmse": "0.7911799012006603"
+    }
+  ],
+  "chosen_valid": {
+    "p_at_10": "0.015046969882954465",
+    "r_at_10": "0.026649264550202927",
+    "map_at_10": "0.009928620475583952",
+    "rmse": "0.7911799012006603",
+    "user_coverage": "1.0",
+    "list_coverage": "1.0",
+    "fit_seconds": "2157.34",
+    "transform_seconds": "21.738"
+  },
+  "selected_at": "2026-12-18T18:32:01Z"
+}

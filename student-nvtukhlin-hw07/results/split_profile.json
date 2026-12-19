@@ -1,0 +1,263 @@
+{
+  "rounding_rule": "n_train = max(1, floor(0.70 * n)); valid_end = max(n_train, floor(0.85 * n)); pos <= n_train -> train, pos <= valid_end -> valid, else test (pos = 1..n after sorting by timestamp, movieId)",
+  "rows_by_split": {
+    "train": 13938678,
+    "test": 3065347,
+    "valid": 2996238
+  },
+  "row_share_by_split": {
+    "train": 0.696924735439729,
+    "test": 0.15326533456085054,
+    "valid": 0.1498099299994205
+  },
+  "users": {
+    "users": 138493,
+    "users_without_valid": 0,
+    "users_without_test": 0,
+    "users_without_valid_and_test": 0,
+    "min_ratings_per_user": 20,
+    "median_ratings_per_user": 68,
+    "max_ratings_per_user": 9254,
+    "min_train_per_user": 14,
+    "median_train_per_user": 47,
+    "train_items": 20668,
+    "all_items": 26744
+  },
+  "cold_start": {
+    "valid": {
+      "users": 138493,
+      "cold_users": 0,
+      "cold_user_share": 0.0,
+      "items": 20423,
+      "cold_items": 2224,
+      "cold_item_share": 0.10889683200313373,
+      "rows": 2996238,
+      "rows_with_cold_item": 3042,
+      "rows_with_cold_item_share": 0.0010152731525332767
+    },
+    "test": {
+      "users": 138493,
+      "cold_users": 0,
+      "cold_user_share": 0.0,
+      "items": 24435,
+      "cold_items": 5192,
+      "cold_item_share": 0.21248209535502352,
+      "rows": 3065347,
+      "rows_with_cold_item": 9482,
+      "rows_with_cold_item_share": 0.00309328764410685
+    }
+  },
+  "checks": {
+    "1_no_overlap": {
+      "pairs_overlap_rows": {
+        "train&valid": 0,
+        "train&test": 0,
+        "valid&test": 0
+      },
+      "ok": true
+    },
+    "2_train_before_valid": {
+      "users_violating": 0,
+      "users_violating_by_(timestamp,movieId)": 0,
+      "ok": true
+    },
+    "3_valid_before_test": {
+      "users_violating": 0,
+      "users_violating_by_(timestamp,movieId)": 0,
+      "train_after_test_users": 0,
+      "ok": true
+    },
+    "4_row_count": {
+      "source_rows": 20000263,
+      "split_rows": 20000263,
+      "ok": true
+    },
+    "min_one_train_row": {
+      "users_without_train": 0,
+      "ok": true
+    }
+  },
+  "all_checks_ok": true,
+  "example_user": [
+    {
+      "userId": 36,
+      "movieId": 1625,
+      "rating": 2.5,
+      "timestamp": 1307410185,
+      "pos": 1,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 2712,
+      "rating": 1.0,
+      "timestamp": 1307410189,
+      "pos": 2,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 2353,
+      "rating": 4.0,
+      "timestamp": 1307410197,
+      "pos": 3,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 2302,
+      "rating": 3.0,
+      "timestamp": 1307410202,
+      "pos": 4,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 555,
+      "rating": 2.0,
+      "timestamp": 1307410213,
+      "pos": 5,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 163,
+      "rating": 3.0,
+      "timestamp": 1307410222,
+      "pos": 6,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 1320,
+      "rating": 2.5,
+      "timestamp": 1307410344,
+      "pos": 7,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 1673,
+      "rating": 2.5,
+      "timestamp": 1307410344,
+      "pos": 8,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 196,
+      "rating": 3.0,
+      "timestamp": 1307410373,
+      "pos": 9,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 485,
+      "rating": 1.5,
+      "timestamp": 1307410376,
+      "pos": 10,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 1358,
+      "rating": 3.5,
+      "timestamp": 1307410380,
+      "pos": 11,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 145,
+      "rating": 3.5,
+      "timestamp": 1307410435,
+      "pos": 12,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 1408,
+      "rating": 3.5,
+      "timestamp": 1307410442,
+      "pos": 13,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 2100,
+      "rating": 2.0,
+      "timestamp": 1307410448,
+      "pos": 14,
+      "n": 20,
+      "split": "train"
+    },
+    {
+      "userId": 36,
+      "movieId": 762,
+      "rating": 2.0,
+      "timestamp": 1307410494,
+      "pos": 15,
+      "n": 20,
+      "split": "valid"
+    },
+    {
+      "userId": 36,
+      "movieId": 1088,
+      "rating": 3.0,
+      "timestamp": 1307410501,
+      "pos": 16,
+      "n": 20,
+      "split": "valid"
+    },
+    {
+      "userId": 36,
+      "movieId": 1597,
+      "rating": 3.5,
+      "timestamp": 1307410507,
+      "pos": 17,
+      "n": 20,
+      "split": "valid"
+    },
+    {
+      "userId": 36,
+      "movieId": 2023,
+      "rating": 3.5,
+      "timestamp": 1307410514,
+      "pos": 18,
+      "n": 20,
+      "split": "test"
+    },
+    {
+      "userId": 36,
+      "movieId": 2770,
+      "rating": 3.0,
+      "timestamp": 1307410544,
+      "pos": 19,
+      "n": 20,
+      "split": "test"
+    },
+    {
+      "userId": 36,
+      "movieId": 58293,
+      "rating": 3.5,
+      "timestamp": 1307410771,
+      "pos": 20,
+      "n": 20,
+      "split": "test"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+name: hw07
+
+services:
+  spark:
+    build: .
+    image: hw07-spark:3.5.9
+    hostname: spark
+    volumes:
+      - ./:/work
+    environment:
+      SPARK_CONF_DIR: /work/configs/spark
+    ports:
+      - "127.0.0.1:4040:4040"
+    cpus: 8
+    mem_limit: 8g

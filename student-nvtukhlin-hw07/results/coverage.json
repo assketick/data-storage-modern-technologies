@@ -1,0 +1,43 @@
+{
+  "formulas": {
+    "user_coverage": "|{u in U: |rec_u| >= 1}| / |U|",
+    "list_coverage": "|{u in U: |rec_u| = 10}| / |U|",
+    "catalog_coverage": "|union rec_u, u in U| / |movies in train|"
+  },
+  "catalog_size_train": 20668,
+  "movies_csv": 27278,
+  "als_users_with_less_than_k": 0,
+  "als_users_with_empty_list": 0,
+  "methods": {
+    "als": {
+      "eval_users": 138493,
+      "users_with_list": 138493,
+      "users_with_full_list": 138493,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "catalog_items_recommended": 8292,
+      "catalog_coverage": 0.40119992258563963,
+      "catalog_coverage_vs_movies_csv": 0.3039812302954762
+    },
+    "popularity": {
+      "eval_users": 138493,
+      "users_with_list": 138493,
+      "users_with_full_list": 138493,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "catalog_items_recommended": 355,
+      "catalog_coverage": 0.017176311205728663,
+      "catalog_coverage_vs_movies_csv": 0.013014150597551141
+    },
+    "als_fallback": {
+      "eval_users": 138493,
+      "users_with_list": 138493,
+      "users_with_full_list": 138493,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "catalog_items_recommended": 8292,
+      "catalog_coverage": 0.40119992258563963,
+      "catalog_coverage_vs_movies_csv": 0.3039812302954762
+    }
+  }
+}

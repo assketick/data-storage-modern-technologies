@@ -1,0 +1,291 @@
+{
+  "model_run_id": "rank128_reg0.05_iter20",
+  "eval_users": 138493,
+  "seen_definition": "train ∪ valid",
+  "candidates_n": 200,
+  "als_users_with_less_than_k": 0,
+  "als_users_with_empty_list": 0,
+  "seconds": {
+    "als": 56.665,
+    "popularity": 4.973,
+    "merge": 1.775,
+    "als_fallback": 63.413
+  },
+  "popularity_min_ratings": 50,
+  "popularity_catalog": 8583,
+  "popularity_top": [
+    {
+      "movieId": 296,
+      "count": 57309,
+      "avg_rating": 4.176586574534541,
+      "pop_rank": 1
+    },
+    {
+      "movieId": 356,
+      "count": 54641,
+      "avg_rating": 4.033344924141213,
+      "pop_rank": 2
+    },
+    {
+      "movieId": 318,
+      "count": 53399,
+      "avg_rating": 4.4527144703084325,
+      "pop_rank": 3
+    },
+    {
+      "movieId": 593,
+      "count": 53078,
+      "avg_rating": 4.185491163947398,
+      "pop_rank": 4
+    },
+    {
+      "movieId": 480,
+      "count": 48952,
+      "avg_rating": 3.659625755842458,
+      "pop_rank": 5
+    },
+    {
+      "movieId": 260,
+      "count": 45320,
+      "avg_rating": 4.2073146513680495,
+      "pop_rank": 6
+    },
+    {
+      "movieId": 110,
+      "count": 45240,
+      "avg_rating": 4.059792219274978,
+      "pop_rank": 7
+    },
+    {
+      "movieId": 2571,
+      "count": 42283,
+      "avg_rating": 4.202989381075136,
+      "pop_rank": 8
+    },
+    {
+      "movieId": 589,
+      "count": 42250,
+      "avg_rating": 3.936355029585799,
+      "pop_rank": 9
+    },
+    {
+      "movieId": 457,
+      "count": 42131,
+      "avg_rating": 3.994588307896798,
+      "pop_rank": 10
+    }
+  ],
+  "examples": {
+    "short_history_user": {
+      "userId": 36,
+      "train_rows": 14,
+      "popularity": [
+        {
+          "userId": 36,
+          "movieId": 296,
+          "rank": 1,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 356,
+          "rank": 2,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 318,
+          "rank": 3,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 593,
+          "rank": 4,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 480,
+          "rank": 5,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 260,
+          "rank": 6,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 110,
+          "rank": 7,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 2571,
+          "rank": 8,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 589,
+          "rank": 9,
+          "score": null
+        },
+        {
+          "userId": 36,
+          "movieId": 457,
+          "rank": 10,
+          "score": null
+        }
+      ],
+      "als_fallback": [
+        {
+          "userId": 36,
+          "movieId": 77736,
+          "rank": 1,
+          "score": 3.5493013858795166,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 3578,
+          "rank": 2,
+          "score": 3.3883302211761475,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 733,
+          "rank": 3,
+          "score": 3.3725454807281494,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 110,
+          "rank": 4,
+          "score": 3.341714382171631,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 96631,
+          "rank": 5,
+          "score": 3.3361549377441406,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 8132,
+          "rank": 6,
+          "score": 3.3019871711730957,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 457,
+          "rank": 7,
+          "score": 3.296600818634033,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 318,
+          "rank": 8,
+          "score": 3.2889773845672607,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 780,
+          "rank": 9,
+          "score": 3.275740385055542,
+          "source": "als"
+        },
+        {
+          "userId": 36,
+          "movieId": 54286,
+          "rank": 10,
+          "score": 3.2704479694366455,
+          "source": "als"
+        }
+      ]
+    },
+    "short_als_list_user": null,
+    "new_user_-1": [
+      {
+        "userId": -1,
+        "movieId": 296,
+        "rank": 1,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 356,
+        "rank": 2,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 318,
+        "rank": 3,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 593,
+        "rank": 4,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 480,
+        "rank": 5,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 260,
+        "rank": 6,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 110,
+        "rank": 7,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 2571,
+        "rank": 8,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 589,
+        "rank": 9,
+        "score": null,
+        "source": "popularity"
+      },
+      {
+        "userId": -1,
+        "movieId": 457,
+        "rank": 10,
+        "score": null,
+        "source": "popularity"
+      }
+    ]
+  }
+}

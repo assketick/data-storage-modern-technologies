@@ -1,0 +1,11 @@
+{
+  "spark_version": "3.5.9",
+  "master": "local[8]",
+  "default_parallelism": 8,
+  "driver_memory": "6g",
+  "shuffle_partitions": "32",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "python": "3.11.2",
+  "cpu_count_container": 12,
+  "container_memory_limit_bytes": 8589934592
+}

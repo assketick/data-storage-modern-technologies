@@ -1,0 +1,4 @@
+phase,method,model_run_id,users,top10_seconds
+test,als,rank128_reg0.05_iter20,138493,56.665
+test,popularity,rank128_reg0.05_iter20,138493,4.973
+test,als_fallback,rank128_reg0.05_iter20,138493,63.413

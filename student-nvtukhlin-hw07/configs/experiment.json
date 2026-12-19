@@ -1,0 +1,43 @@
+{
+  "data": {
+    "ratings_csv": "data/ml-20m/ratings.csv",
+    "movies_csv": "data/ml-20m/movies.csv",
+    "split_path": "data/split",
+    "models_path": "data/models",
+    "recs_path": "data/recs",
+    "checkpoint_dir": "data/checkpoints"
+  },
+  "split": {
+    "order_by": ["timestamp", "movieId"],
+    "train_share": 0.70,
+    "valid_share": 0.15,
+    "test_share": 0.15,
+    "rounding": "n_train = max(1, floor(0.70 * n)); valid_end = max(n_train, floor(0.85 * n)); pos <= n_train -> train, pos <= valid_end -> valid, else test (pos = 1..n after sorting by timestamp, movieId)",
+    "min_train_rows": 1
+  },
+  "relevance": {"min_rating": 4.0},
+  "k": 10,
+  "als": {
+    "implicitPrefs": false,
+    "nonnegative": false,
+    "seed": 42,
+    "coldStartStrategy": "drop",
+    "checkpointInterval": 10,
+    "candidates_n": 200,
+    "stage_a": {"rank": [32, 64, 128], "regParam": [0.05, 0.1], "maxIter": [10]},
+    "stage_b": {"top_combinations": 2, "maxIter": [20], "rule": "two best (rank, regParam) pairs of stage A by valid P@10"},
+    "selection": {
+      "metric": "valid P@10 of ALS without fallback",
+      "tie_tolerance": 0.001,
+      "tie_break": "within tie_tolerance of the best P@10: higher list coverage, then lower fit_seconds"
+    }
+  },
+  "popularity": {
+    "min_ratings": 50,
+    "order": ["count desc", "avg_rating desc", "movieId asc"]
+  },
+  "groups": {
+    "rare_history_max_train": 29,
+    "rule": "cold: 0 train rows; rare: 1..29 train rows; sufficient: >= 30 train rows"
+  }
+}

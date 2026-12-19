@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /work
+collecting ... collected 9 items
+
+tests/test_recommend.py::test_seen_movie_not_in_top10 PASSED             [ 11%]
+tests/test_recommend.py::test_rank_is_1_to_len_without_repeats PASSED    [ 22%]
+tests/test_recommend.py::test_repeat_gives_same_order PASSED             [ 33%]
+tests/test_recommend.py::test_unknown_user_gets_fallback PASSED          [ 44%]
+tests/test_recommend.py::test_tie_break_by_movie_id PASSED               [ 55%]
+tests/test_recommend.py::test_popularity_order_threshold_and_seen PASSED [ 66%]
+tests/test_recommend.py::test_fallback_keeps_als_order_without_duplicates PASSED [ 77%]
+tests/test_recommend.py::test_list_metrics_fixed_denominator PASSED      [ 88%]
+tests/test_recommend.py::test_temporal_split PASSED                      [100%]
+
+============================== 9 passed in 16.26s ==============================
